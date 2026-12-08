@@ -1,6 +1,6 @@
 # Máquina virtual del cuestionario
 
-La VM de desarrollo está operativa. El despliegue final del cuestionario está pendiente.
+La aplicación ya se desplegó en Ubuntu y se comprobó el acceso desde la PC y el teléfono por WEB_CASA. Se ejecutó un respaldo y se recuperaron resultados en una base de pruebas en Ubuntu. Las pruebas de reinicio y concurrencia de la entrega siguen pendientes de evidencia en la VM.
 
 | Parámetro | Configuración comprobada |
 |---|---|
@@ -20,7 +20,7 @@ Se probó adaptador puente, pero la VM no recibió IPv4 por DHCP. Con NAT obtuvo
 | Regla TCP | IP y puerto anfitrión | IP y puerto invitado |
 |---|---|---|
 | `SSH` | `127.0.0.1:2222` | `10.0.2.15:22` |
-| `WEB` (universidad) | `172.16.240.70:8080` | `10.0.2.15:80` |
+| `WEB` (universidad, observada el 8 de diciembre de 2026) | `172.16.254.167:8080` | `10.0.2.15:80` |
 | `WEB_CASA` | `192.168.3.120:8082` | `10.0.2.15:80` |
 
 ## Pruebas comprobadas
@@ -32,9 +32,9 @@ Se probó adaptador puente, pero la VM no recibió IPv4 por DHCP. Con NAT obtuvo
 
 ## Pendientes de la entrega
 
-- Ejecutar el despliegue del servicio en la VM y verificar el arranque tras reiniciar.
+- Verificar el arranque del servicio y consultar los resultados guardados después de reiniciar la VM.
 - Definir una IP estable para la demo, revisar firewall y permisos, y comprobar SSH desde otra computadora autorizada. La regla SSH actual está limitada al anfitrión Windows.
-- Probar un respaldo y su restauración, verificar la persistencia y completar la prueba con diez clientes independientes en la red de la universidad.
+- Comparar los resultados restaurados con el historial original, verificar la persistencia tras reiniciar y completar la prueba con diez clientes independientes en la red de la universidad.
 
 [ISO oficial de Ubuntu Server](https://releases.ubuntu.com/24.04/)
 
@@ -52,8 +52,57 @@ Para inspeccionar la unidad usa `systemctl status cuestionario --no-pager`, `sys
 
 Actualiza Ubuntu ejecutando otra vez `.\deploy\web-casa.ps1` desde Windows. El esquema se actualiza conservando los resultados anteriores.
 
+El mismo script sirve para las redes de casa y universidad. Nginx reconoce el acceso por dirección IPv4. En la universidad usa `http://172.16.254.167:8080/docente` y `/jugador` mientras esa sea la IP de Windows. Al cambiar de IP, actualiza la regla NAT `WEB` en VirtualBox. El puerto `8082` corresponde a `WEB_CASA`.
+
 1. En la vista docente, introduce la clave y pulsa **Cargar mis cuestionarios**.
 2. Abre **Crear cuestionario**, completa el título y al menos diez preguntas. Cada pregunta tiene cuatro opciones, una respuesta correcta y un tiempo de 5 a 300 segundos. Pulsa **Guardar cuestionario**.
 3. Selecciona el cuestionario guardado y pulsa **Crear sala**. Cuando entren los jugadores, pulsa **Iniciar cuestionario**.
-4. Tras cada pregunta se muestra la clasificación acumulada. Cada acierto suma un punto. El docente puede cerrar una pregunta antes de tiempo y pulsar **Siguiente pregunta** cuando aparezca la clasificación.
-5. La última pregunta muestra la clasificación final. Los cuestionarios guardados y los resultados de cada pregunta quedan en PostgreSQL. Puedes recuperar los resultados por código en **Consultar resultados anteriores**. Las rondas anteriores de una sola pregunta siguen disponibles allí.
+4. Tras cada pregunta se conserva la vista de las cuatro opciones y se destaca la correcta. La selección equivocada del jugador se marca en rojo suave. Se muestra la clasificación acumulada. Cada acierto suma un punto. El docente puede cerrar una pregunta antes de tiempo y pulsar **Siguiente pregunta** cuando aparezca la clasificación.
+5. La última pregunta muestra un podio de hasta tres participantes y la clasificación completa. Los empates comparten puesto. El docente puede usar **Cerrar sala** al terminar. Los cuestionarios guardados y los resultados de cada pregunta quedan en PostgreSQL. Puedes recuperar los resultados por código en **Consultar resultados anteriores**. Las rondas anteriores de una sola pregunta siguen disponibles allí.
+
+### Cerrar una sala
+
+El docente dispone de **Cerrar sala** durante la espera, las preguntas y la clasificación. Tras confirmar, el servidor cierra y guarda la pregunta activa antes de liberar la sala. Si PostgreSQL falla, muestra un aviso y permite reintentar. Los jugadores vuelven al formulario de ingreso. Los resultados ya guardados se consultan por código. El docente puede crear otra sala desde la misma página.
+
+Si el docente se desconecta o recarga, la sala se libera y se cancela la pregunta abierta. Para guardar esa pregunta antes de salir, utiliza **Cerrar sala**. El avance entre preguntas es manual. Cuando todos responden, la pregunta se cierra automáticamente.
+
+## Respaldo y restauración en Ubuntu
+
+El 8 de diciembre de 2026, el usuario ejecutó ambos scripts en Ubuntu. La base restaurada `cuestionario_prueba_20261208_145409_1468` contiene un cuestionario y once preguntas terminadas. Una consulta recuperó las tres clasificaciones más recientes de la sala `989620`, con puntajes acumulados de 8, 7 y 6. Queda pendiente comparar esos resultados con el historial de la base original.
+
+Los scripts se instalan en `/opt/cuestionario/actual` al ejecutar `.\deploy\web-casa.ps1`. Ejecútalos en la terminal SSH de Ubuntu.
+
+1. Termina una partida y anota su código y clasificación.
+2. Ejecuta `sudo /opt/cuestionario/actual/respaldar.sh`. Obtendrás la ruta del archivo `.dump` en `/var/backups/cuestionario`. La carpeta y los archivos tienen acceso restringido a root.
+3. Ejecuta `sudo /opt/cuestionario/actual/restaurar-prueba.sh /var/backups/cuestionario/ARCHIVO.dump`, sustituyendo el nombre por la ruta que devolvió el respaldo. Se crea una base nueva con prefijo `cuestionario_prueba_` y se restaura el respaldo completo en una transacción.
+4. El script muestra el nombre de la base y los conteos de cuestionarios y preguntas terminadas. Entra con `sudo -u postgres psql -d NOMBRE_BASE_PRUEBA` y ejecuta la consulta siguiente, sustituyendo el código.
+
+```sql
+SELECT codigo, finalizada, detalle->'resultados' AS clasificacion
+FROM juego.partidas
+WHERE codigo = '123456'
+ORDER BY finalizada DESC;
+```
+
+Compara nombres y puntos con la partida anotada. Conserva la salida como evidencia. El respaldo incluye los datos de la base. Guarda también, de forma privada, `/etc/cuestionario.env`, la configuración de Nginx y la unidad de systemd para reconstruir el servidor completo.
+
+## Pruebas de administración para la entrega
+
+El 8 de diciembre de 2026, la salida aportada por el usuario confirmó que el servicio ejecuta como `cuestionario_app`, cuya cuenta pertenece a su grupo homónimo. Se comprobó `/etc/cuestionario.env` con propietario root y permisos 600, y la unidad systemd con propietario root y permisos 644. Falta demostrar el rechazo de una operación administrativa desde una cuenta sin privilegios.
+
+Ejecuta estas comprobaciones en el laboratorio y registra el resultado real.
+
+| Prueba | Comprobación |
+|---|---|
+| Servicio y registros | `systemctl status cuestionario --no-pager` y `sudo journalctl -u cuestionario -n 50 --no-pager` |
+| Reinicio del servicio | Termina una pregunta, anota el código, ejecuta `sudo systemctl restart cuestionario` y recupera su clasificación en la web |
+| Arranque de Ubuntu | Ejecuta `sudo reboot` con las partidas terminadas y comprueba el acceso y el historial tras arrancar |
+| Fallo del proceso | Durante una prueba autorizada, ejecuta `sudo systemctl kill --signal=SIGKILL --kill-whom=main cuestionario` y comprueba que systemd lo vuelve a iniciar |
+| Detener y recuperar | `sudo systemctl stop cuestionario`, comprueba el fallo de acceso y luego `sudo systemctl start cuestionario` |
+| Procesos y conexiones | `ps aux`, `sudo ss -tnp` y `ss -tuln` durante la competencia |
+| Recursos | `top`, `free -h` y `df -h` durante la competencia |
+| Usuario del proceso | `systemctl show cuestionario -p User -p MainPID` y `ps -o user,pid,cmd -p PID`, sustituyendo el PID |
+
+La prueba con diez participantes debe completar un cuestionario desde dispositivos o sesiones independientes. Documenta el uso de recursos, las conexiones y qué ocurre al desconectar un jugador. La preparación de estos scripts y comandos sigue requiriendo la ejecución y verificación en Ubuntu.
+
+Las opciones de restauración y administración se pueden consultar en la [documentación de PostgreSQL 16](https://www.postgresql.org/docs/16/app-pgrestore.html) y el [manual de systemctl 255](https://www.freedesktop.org/software/systemd/man/255/systemctl.html).

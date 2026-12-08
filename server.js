@@ -1,6 +1,6 @@
 const { createServer } = require('node:http');
 const { randomBytes, randomInt, randomUUID } = require('node:crypto');
-const { cargarPregunta, guardarPartida, historial, guardarCuestionario, listarCuestionarios, obtenerCuestionario } = require('./almacenamiento');
+const { comprobarBase, guardarPartida, historial, guardarCuestionario, listarCuestionarios, obtenerCuestionario } = require('./almacenamiento');
 const path = require('node:path');
 const express = require('express');
 const { Server } = require('socket.io');
@@ -11,8 +11,6 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server);
 const salas = new Map();
-let pregunta;
-const duracion = 20000;
 
 function validarCuestionario(datos) {
   if (typeof datos?.titulo !== 'string' || !datos.titulo.trim() || datos.titulo.length > 120) {
@@ -34,8 +32,9 @@ function validarCuestionario(datos) {
   return { id: randomUUID(), titulo: datos.titulo.trim(), preguntas };
 }
 
-async function cerrarRonda(codigo, ronda) {
-  if (ronda.guardando || ronda.publicada) return;
+function cerrarRonda(codigo, ronda) {
+  if (ronda.guardando) return ronda.guardado;
+  if (ronda.publicada) return Promise.resolve(true);
   clearTimeout(ronda.temporizador);
   ronda.cerrada = true;
   ronda.finalizada ??= new Date();
@@ -44,34 +43,55 @@ async function cerrarRonda(codigo, ronda) {
     nombre, opcion,
     puntos: puntos + (opcion === ronda.pregunta.correcta ? 1 : 0)
   })).sort((a, b) => b.puntos - a.puntos);
-  try {
-    await guardarPartida(ronda.id, codigo, ronda.pregunta, ronda.finalizada, resultados, {
-      partidaId: ronda.partidaId, titulo: ronda.titulo, numero: ronda.numero, total: ronda.total
-    });
-    ronda.publicada = true;
-    for (const jugador of ronda.participantes.values()) {
-      if (jugador.opcion === ronda.pregunta.correcta) jugador.puntos++;
-    }
-    if (salas.get(codigo)?.ronda === ronda) {
-      io.to(codigo).emit('ronda-cerrada', {
-        correcta: ronda.pregunta.opciones[ronda.pregunta.correcta],
-        numero: ronda.numero, total: ronda.total, terminada: ronda.numero === ronda.total,
-        resultados: resultados.map(({ nombre, puntos }) => ({ nombre, puntos }))
+  ronda.guardado = (async () => {
+    try {
+      await guardarPartida(ronda.id, codigo, ronda.pregunta, ronda.finalizada, resultados, {
+        partidaId: ronda.partidaId, titulo: ronda.titulo, numero: ronda.numero, total: ronda.total
       });
-      for (const [id, jugador] of ronda.participantes) {
-        io.to(id).emit('resultado-personal', {
-          respondio: jugador.opcion !== null,
-          correcta: jugador.opcion === ronda.pregunta.correcta
-        });
+      ronda.publicada = true;
+      for (const jugador of ronda.participantes.values()) {
+        if (jugador.opcion === ronda.pregunta.correcta) jugador.puntos++;
       }
+      if (salas.get(codigo)?.ronda === ronda) {
+        io.to(codigo).emit('ronda-cerrada', {
+          correcta: ronda.pregunta.opciones[ronda.pregunta.correcta],
+          indiceCorrecta: ronda.pregunta.correcta,
+          numero: ronda.numero, total: ronda.total, terminada: ronda.numero === ronda.total,
+          resultados: resultados.map(({ nombre, puntos }) => ({ nombre, puntos }))
+        });
+        for (const [id, jugador] of ronda.participantes) {
+          io.to(id).emit('resultado-personal', {
+            respondio: jugador.opcion !== null,
+            correcta: jugador.opcion === ronda.pregunta.correcta
+          });
+        }
+      }
+      return true;
+    } catch (error) {
+      console.error('Guardado de partida:', error.message);
+      if (salas.get(codigo)?.ronda === ronda) {
+        io.to(salas.get(codigo).docente).emit('aviso', 'Falló el guardado. Pulsa Cerrar pregunta para reintentar.');
+      }
+      return false;
+    } finally {
+      ronda.guardando = false;
     }
-  } catch (error) {
-    console.error('Guardado de partida:', error.message);
-    if (salas.get(codigo)?.ronda === ronda) {
-      io.to(salas.get(codigo).docente).emit('aviso', 'Falló el guardado. Pulsa Cerrar pregunta para reintentar.');
+  })();
+  return ronda.guardado;
+}
+
+function liberarSala(codigo) {
+  const sala = salas.get(codigo);
+  if (!sala) return;
+  salas.delete(codigo);
+  if (sala.ronda) clearTimeout(sala.ronda.temporizador);
+  io.to(codigo).emit('sala-cerrada');
+  for (const id of [sala.docente, ...sala.jugadores.keys()]) {
+    const participante = io.sockets.sockets.get(id);
+    if (participante) {
+      delete participante.data.codigo;
+      participante.leave(codigo);
     }
-  } finally {
-    ronda.guardando = false;
   }
 }
 const claveTemporal = !process.env.CLAVE_DOCENTE;
@@ -123,20 +143,18 @@ io.on('connection', (socket) => {
 
   socket.on('crear-sala', async (datos) => {
     if (socket.data.codigo || socket.data.creandoSala) return;
-    const clave = typeof datos === 'string' ? datos : datos?.clave;
+    const clave = datos?.clave;
     if (clave !== claveDocente) {
       return socket.emit('aviso', 'La clave docente es incorrecta.');
     }
     socket.data.creandoSala = true;
     try {
-      let cuestionario = { titulo: 'Pregunta de prueba', preguntas: [{ ...pregunta, segundos: duracion / 1000 }] };
-      if (typeof datos !== 'string') {
-        if (typeof datos?.cuestionarioId !== 'string' || !/^[a-f0-9-]{36}$/i.test(datos.cuestionarioId)) {
-          return socket.emit('aviso', 'Selecciona un cuestionario guardado.');
-        }
-        cuestionario = await obtenerCuestionario(datos.cuestionarioId);
-        if (!cuestionario) return socket.emit('aviso', 'No se encontró el cuestionario.');
+      if (typeof datos?.cuestionarioId !== 'string' || !/^[a-f0-9-]{36}$/i.test(datos.cuestionarioId)) {
+        return socket.emit('aviso', 'Selecciona un cuestionario guardado.');
       }
+      const cuestionario = await obtenerCuestionario(datos.cuestionarioId);
+      if (!cuestionario) return socket.emit('aviso', 'No se encontró el cuestionario.');
+      validarCuestionario(cuestionario);
       if (!socket.connected) return;
       let codigo;
       do {
@@ -159,6 +177,7 @@ io.on('connection', (socket) => {
     const sala = salas.get(datos?.codigo);
     const nombre = typeof datos?.nombre === 'string' ? datos.nombre.trim() : '';
     if (!sala) return socket.emit('aviso', 'No hay una sala abierta con ese código.');
+    if (sala.cerrando) return socket.emit('aviso', 'La sala se está cerrando.');
     if (sala.ronda) return socket.emit('aviso', 'La ronda ya comenzó.');
     if (!nombre || nombre.length > 32) {
       return socket.emit('aviso', 'Escribe un seudónimo de 1 a 32 caracteres.');
@@ -173,7 +192,7 @@ io.on('connection', (socket) => {
   socket.on('iniciar-ronda', () => {
     const codigo = socket.data.codigo;
     const sala = salas.get(codigo);
-    if (!sala || sala.docente !== socket.id) return;
+    if (!sala || sala.docente !== socket.id || sala.cerrando) return;
     if (sala.ronda && !sala.ronda.publicada) return;
     if (sala.indice + 1 >= sala.cuestionario.preguntas.length) return;
     if (!sala.jugadores.size) return socket.emit('aviso', 'Espera a que entre un jugador.');
@@ -202,8 +221,8 @@ io.on('connection', (socket) => {
     const ronda = sala?.ronda;
     const jugador = ronda?.participantes.get(socket.id);
     if (!jugador) return;
-    const opcion = typeof datos === 'number' ? datos : datos?.opcion;
-    if (datos?.rondaId !== ronda.id && (sala.cuestionario.id || typeof datos !== 'number')) {
+    const opcion = datos?.opcion;
+    if (datos?.rondaId !== ronda.id) {
       return socket.emit('aviso', 'Esa respuesta pertenece a otra pregunta.');
     }
     if (ronda.cerrada || Date.now() >= ronda.limite) return socket.emit('aviso', 'La ronda terminó.');
@@ -221,21 +240,24 @@ io.on('connection', (socket) => {
     if (sala?.docente === socket.id && sala.ronda) cerrarRonda(socket.data.codigo, sala.ronda);
   });
 
+  socket.on('cerrar-sala', async () => {
+    const codigo = socket.data.codigo;
+    const sala = salas.get(codigo);
+    if (!sala || sala.docente !== socket.id || sala.cerrando) return;
+    sala.cerrando = true;
+    if (sala.ronda && !await cerrarRonda(codigo, sala.ronda)) {
+      sala.cerrando = false;
+      return socket.emit('aviso', 'No se pudo guardar la pregunta. Pulsa Cerrar sala para reintentar.');
+    }
+    if (salas.get(codigo) === sala) liberarSala(codigo);
+  });
+
   socket.on('disconnect', () => {
     const codigo = socket.data.codigo;
     const sala = salas.get(codigo);
     if (!sala) return;
     if (sala.docente === socket.id) {
-      salas.delete(codigo);
-      if (sala.ronda) clearTimeout(sala.ronda.temporizador);
-      for (const id of sala.jugadores.keys()) {
-        const jugador = io.sockets.sockets.get(id);
-        if (jugador) {
-          delete jugador.data.codigo;
-          jugador.leave(codigo);
-          jugador.emit('sala-cerrada');
-        }
-      }
+      liberarSala(codigo);
       return;
     }
     sala.jugadores.delete(socket.id);
@@ -243,13 +265,12 @@ io.on('connection', (socket) => {
   });
 });
 
-cargarPregunta().then(datos => {
-  pregunta = datos;
+comprobarBase().then(() => {
   server.listen(port, host, () => {
     console.log(`Servidor disponible en http://${host}:${server.address().port}`);
     if (claveTemporal) console.log(`Clave docente temporal: ${claveDocente}`);
   });
 }).catch(error => {
-  console.error('Error al cargar la pregunta:', error.message);
+  console.error('Error al conectar con PostgreSQL:', error.message);
   process.exit(1);
 });

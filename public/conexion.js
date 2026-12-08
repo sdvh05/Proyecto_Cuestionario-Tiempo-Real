@@ -43,9 +43,21 @@ siguiente.onclick = () => socket.emit('iniciar-ronda');
 const tiempo = document.querySelector('#tiempo');
 const opciones = document.querySelector('#opciones');
 const resultados = document.querySelector('#resultados');
+const clasificacion = document.querySelector('#clasificacion');
+const podio = document.querySelector('#podio');
+const puestos = document.querySelector('#puestos');
 const portada = document.querySelector('#portada');
 const vestibulo = document.querySelector('#vestibulo');
 const salaActiva = document.querySelector('#sala-activa');
+const accionesSala = document.querySelector('#acciones-sala');
+const cerrarSala = document.querySelector('#cerrar-sala');
+cerrarSala.onclick = () => {
+  if (socket.connected && confirm('¿Cerrar la sala para todos? La pregunta actual se cerrará y se guardarán sus resultados.')) {
+    cerrarSala.disabled = true;
+    aviso.textContent = 'Cerrando sala…';
+    socket.emit('cerrar-sala');
+  }
+};
 let reloj;
 iniciar.onclick = () => socket.emit('iniciar-ronda');
 cerrar.onclick = () => socket.emit('cerrar-ronda');
@@ -60,6 +72,9 @@ function limpiarRonda() {
   iniciar.hidden = false;
   opciones.replaceChildren();
   resultados.replaceChildren();
+  clasificacion.hidden = true;
+  podio.hidden = true;
+  puestos.replaceChildren();
   siguiente.hidden = true;
 }
 
@@ -118,15 +133,52 @@ socket.on('ronda-cerrada', (datos) => {
   clearInterval(reloj);
   cerrar.hidden = true;
   siguiente.hidden = rol !== 'docente' || datos.terminada !== false;
-  opciones.replaceChildren();
+  for (const [indice, opcion] of [...opciones.children].entries()) {
+    if (opcion.tagName === 'BUTTON') opcion.disabled = true;
+    const correcta = indice === datos.indiceCorrecta;
+    opcion.classList.toggle('opcion-correcta', correcta);
+    opcion.classList.toggle('opcion-incorrecta', !correcta && opcion.classList.contains('elegida'));
+    opcion.querySelector('.estado-opcion')?.remove();
+    if (correcta || opcion.classList.contains('elegida')) {
+      const etiqueta = document.createElement('span');
+      etiqueta.className = 'estado-opcion';
+      etiqueta.textContent = correcta ? 'Respuesta correcta' : 'Tu respuesta';
+      opcion.append(etiqueta);
+    }
+  }
   aviso.textContent = '';
   tiempo.textContent = `Respuesta correcta: ${datos.correcta}`;
   if (datos.terminada) document.querySelector('#progreso').textContent = 'Cuestionario terminado · Clasificación final';
   resultados.replaceChildren();
+  clasificacion.hidden = false;
+  document.querySelector('#titulo-clasificacion').textContent = datos.terminada
+    ? 'Clasificación completa' : 'Clasificación acumulada';
   for (const jugador of datos.resultados) {
     const item = document.createElement('li');
+    item.value = datos.resultados.findIndex(resultado => resultado.puntos === jugador.puntos) + 1;
     item.textContent = `${jugador.nombre} · ${jugador.puntos} pts`;
     resultados.append(item);
+  }
+  puestos.replaceChildren();
+  podio.hidden = !datos.terminada;
+  if (datos.terminada) {
+    for (const [indice, jugador] of datos.resultados.slice(0, 3).entries()) {
+      const puesto = datos.resultados.findIndex(resultado => resultado.puntos === jugador.puntos) + 1;
+      const item = document.createElement('li');
+      item.value = puesto;
+      const posicion = document.createElement('span');
+      posicion.className = 'posicion-podio';
+      posicion.textContent = `${puesto}.º puesto`;
+      const nombre = document.createElement('strong');
+      nombre.textContent = jugador.nombre;
+      const puntos = document.createElement('span');
+      puntos.className = 'puntos-podio';
+      puntos.textContent = `${jugador.puntos} pts`;
+      item.append(posicion, nombre, puntos);
+      if (indice === 0) item.classList.add('primero');
+      puestos.append(item);
+    }
+    document.querySelector('#titulo-podio').focus();
   }
 });
 const rol = location.pathname.split('/')[1];
@@ -146,10 +198,14 @@ unirse.addEventListener('submit', (evento) => {
   if (socket.connected) socket.emit('unirse', Object.fromEntries(new FormData(unirse)));
 });
 
-socket.on('aviso', (mensaje) => { aviso.textContent = mensaje; });
+socket.on('aviso', (mensaje) => {
+  aviso.textContent = mensaje;
+  cerrarSala.disabled = !socket.connected;
+});
 
 socket.on('sala-creada', (codigo) => {
   salaActiva.textContent = `Sala ${codigo}`;
+  accionesSala.hidden = false;
   crear.reset();
   crear.hidden = true;
   document.querySelector('#editor').hidden = true;
@@ -175,6 +231,12 @@ socket.on('ingreso-confirmado', (codigo) => {
 
 socket.on('sala-cerrada', () => {
   limpiarRonda();
+  accionesSala.hidden = true;
+  cerrarSala.disabled = false;
+  sala.hidden = true;
+  crear.hidden = false;
+  lista.replaceChildren();
+  espera.hidden = false;
   unirse.hidden = false;
   aviso.textContent = 'El docente cerró la sala.';
 });
@@ -186,6 +248,7 @@ socket.on('connect', () => {
 
 socket.on('disconnect', () => {
   limpiarRonda();
+  accionesSala.hidden = true;
   estado.textContent = 'Desconectado';
   for (const boton of document.querySelectorAll('button')) boton.disabled = true;
   sala.hidden = true;

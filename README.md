@@ -26,3 +26,9 @@ configuración de red, las pruebas realizadas y los pendientes del despliegue.
 
 El [contexto del proyecto](CONTEXTO_PROYECTO.md) resume el estado actual
 y el siguiente paso de desarrollo.
+
+## Desarrollo local
+
+Ejecuta `npm ci` y `npm start`. Abre `http://127.0.0.1:3001/docente` y usa la clave temporal que imprime el servidor. Carga tus cuestionarios, crea uno de al menos diez preguntas y abre una sala. El jugador entra por `http://127.0.0.1:3001/jugador`.
+
+En Windows, usa `npm.cmd` si PowerShell restringe la ejecución de `npm.ps1`. El modo local sin `PGDATABASE` conserva los cuestionarios y salas en memoria. En Ubuntu, el servicio usa PostgreSQL y conserva los cuestionarios y resultados. Los comandos de despliegue, cierre de sala, respaldo y restauración están en [README_VM.md](README_VM.md).

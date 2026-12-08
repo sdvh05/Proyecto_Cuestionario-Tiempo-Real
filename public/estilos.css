@@ -35,10 +35,32 @@ li { overflow-wrap: anywhere; }
 #opciones button:enabled:hover { filter: brightness(1.12); }
 #opciones button:focus-visible, #opciones .elegida { outline: 3px solid #172d36; outline-offset: 3px; }
 #opciones button.elegida { opacity: 1; }
+#opciones > .opcion-correcta { background: #d8ece0; color: #164c36; box-shadow: inset 0 0 0 2px #538268; opacity: 1; outline: none; }
+#opciones > .opcion-incorrecta { background: #f3dedb; color: #713b36; box-shadow: inset 0 0 0 2px #b9857c; opacity: 1; outline: none; }
+#opciones > * { flex-wrap: wrap; }
+.estado-opcion { flex-basis: 100%; font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+#podio { margin-bottom: 2rem; text-align: center; }
+#titulo-podio { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 3rem); }
+#titulo-podio:focus, #pregunta:focus { outline: none; }
+#puestos { display: flex; justify-content: center; align-items: flex-end; gap: .8rem; padding: 0; margin: 0; list-style: none; }
+#puestos li { flex: 1; max-width: 16rem; min-width: 0; min-height: 11rem; box-sizing: border-box; padding: 1.25rem .8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; background: #e7eeed; border: 1px solid #c5d7d1; border-radius: .7rem .7rem .25rem .25rem; }
+#puestos li.primero { min-height: 15rem; background: #d7e9df; border-color: #88ad9a; }
+#puestos strong { font-size: clamp(1.1rem, 3vw, 1.7rem); overflow-wrap: anywhere; }
+.posicion-podio { color: #345866; font-size: .85rem; font-weight: 650; }
+.puntos-podio { font-size: 1.4rem; font-weight: 700; color: #165e57; }
+@media (min-width: 36.01rem) {
+  #puestos li:nth-child(1) { order: 2; }
+  #puestos li:nth-child(2) { order: 1; min-height: 13rem; }
+  #puestos li:nth-child(3) { order: 3; }
+}
 #cerrar { margin-top: 1.25rem; }
 #aviso:empty { margin: 0; }
+#acciones-sala { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #d5e1dd; }
+#cerrar-sala { background: transparent; color: #853c37; border: 1px solid #c7aaa6; }
 @media (max-width: 36rem) {
   main { margin: 1rem .65rem; }
   #opciones { grid-template-columns: 1fr; gap: .55rem; }
   #opciones > * { min-height: 3.8rem; }
+  #puestos { flex-direction: column; align-items: stretch; }
+  #puestos li, #puestos li.primero { max-width: none; min-height: 7rem; }
 }

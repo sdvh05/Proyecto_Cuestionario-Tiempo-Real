@@ -73,15 +73,25 @@
       </section>
       </div>
       <section id="ronda" hidden>
+        <section id="podio" hidden aria-labelledby="titulo-podio">
+          <h2 id="titulo-podio" tabindex="-1">Podio final</h2>
+          <ol id="puestos"></ol>
+        </section>
         <p id="tiempo"></p>
         <p id="progreso"></p>
         <h2 id="pregunta" tabindex="-1"></h2>
         <div id="opciones"></div>
         <button id="cerrar" hidden>Cerrar pregunta</button>
         <button id="siguiente" hidden>Siguiente pregunta</button>
-        <ol id="resultados"></ol>
+        <section id="clasificacion" hidden aria-labelledby="titulo-clasificacion">
+          <h3 id="titulo-clasificacion">Clasificación</h3>
+          <ol id="resultados"></ol>
+        </section>
       </section>
       <p id="aviso" role="status"></p>
+      <div id="acciones-sala" hidden>
+        <button id="cerrar-sala" type="button">Cerrar sala</button>
+      </div>
     </main>
   </body>
 </html>

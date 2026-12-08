@@ -1,18 +1,11 @@
 const { Pool } = require('pg');
-const inicial = require('./pregunta.json');
 
 const pool = process.env.PGDATABASE ? new Pool({ connectionTimeoutMillis: 5000 }) : null;
 const cuestionariosLocales = new Map();
 pool?.on('error', error => console.error('PostgreSQL:', error.message));
 
-async function cargarPregunta() {
-  if (!pool) return inicial;
-  await pool.query(
-    'INSERT INTO juego.preguntas (enunciado, opciones, correcta) VALUES ($1,$2,$3) ON CONFLICT (enunciado) DO NOTHING',
-    [inicial.enunciado, inicial.opciones, inicial.correcta]
-  );
-  const { rows } = await pool.query('SELECT * FROM juego.preguntas WHERE enunciado = $1', [inicial.enunciado]);
-  return rows[0];
+async function comprobarBase() {
+  if (pool) await pool.query('SELECT id FROM juego.cuestionarios LIMIT 0');
 }
 
 async function guardarPartida(id, codigo, pregunta, finalizada, resultados, resumen = {}) {
@@ -56,4 +49,4 @@ async function obtenerCuestionario(id) {
   return rows[0];
 }
 
-module.exports = { cargarPregunta, guardarPartida, historial, guardarCuestionario, listarCuestionarios, obtenerCuestionario };
+module.exports = { comprobarBase, guardarPartida, historial, guardarCuestionario, listarCuestionarios, obtenerCuestionario };

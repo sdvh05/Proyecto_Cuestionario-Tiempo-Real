@@ -1,23 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="/opt/node-v24.23.0-linux-x64/bin:$PATH"
+for script in respaldar.sh restaurar-prueba.sh; do
+    sed -i 's/\r$//' "$script"
+done
 npm ci --omit=dev
 if ! systemctl is-active --quiet cuestionario.service && ss -Hltn 'sport = :3001' | grep -q .; then
     echo 'Finaliza las partidas y pulsa Ctrl+C en la terminal del despliegue anterior. Luego repite el despliegue.' >&2
     exit 1
 fi
 
-# Este sitio responde a la IP de casa y conserva el diagnóstico del prototipo.
+# Este sitio responde al acceso por IP desde las redes de casa y universidad.
 sitio=/etc/nginx/conf.d/cuestionario-web-casa.conf
-if sudo test -e "$sitio"; then
-    if ! sudo diff -q --strip-trailing-cr "$sitio" web-casa.nginx; then
-        echo "Ya existe una configuración diferente en $sitio. Revísala antes de continuar." >&2
-        exit 1
+if ! sudo test -e "$sitio" || ! sudo diff -q --strip-trailing-cr "$sitio" web-casa.nginx > /dev/null; then
+    respaldo_nginx=''
+    if sudo test -e "$sitio"; then
+        respaldo_nginx=$(sudo mktemp /etc/nginx/cuestionario-anterior.XXXXXX)
+        sudo cp -p "$sitio" "$respaldo_nginx"
     fi
-else
     sudo install -m 644 web-casa.nginx "$sitio"
-    if ! sudo nginx -t; then
-        sudo rm -- "$sitio"
+    if ! sudo nginx -t || ! sudo systemctl reload nginx; then
+        if [[ -n "$respaldo_nginx" ]]; then
+            sudo cp -p "$respaldo_nginx" "$sitio"
+        else
+            sudo rm -- "$sitio"
+        fi
+        sudo nginx -t && sudo systemctl reload nginx
         exit 1
     fi
 fi
@@ -32,7 +40,8 @@ sudo -u cuestionario_app psql -X -w -h /var/run/postgresql -d cuestionario -c 'S
 
 version="/opt/cuestionario/$(basename "$PWD")"
 sudo install -d -m 755 "$version"
-sudo cp -R server.js almacenamiento.js pregunta.json package*.json node_modules public "$version/"
+sudo cp -R server.js almacenamiento.js package*.json node_modules public "$version/"
+sudo install -m 755 respaldar.sh restaurar-prueba.sh "$version/"
 sudo chmod -R a+rX "$version"
 if ! sudo test -e /etc/cuestionario.env; then
     sudo bash -c 'set -eu; umask 077; clave=$(openssl rand -hex 16); printf "CLAVE_DOCENTE=%s\n" "$clave" > /etc/cuestionario.env'
