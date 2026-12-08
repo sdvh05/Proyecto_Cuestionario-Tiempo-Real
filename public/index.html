@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuestionario en tiempo real</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/conexion.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Cuestionario en tiempo real</h1>
+      <p id="estado" role="status">Conectando…</p>
+      <nav aria-label="Elegir rol">
+        <a href="/docente">Soy docente</a>
+        <a href="/jugador">Soy jugador</a>
+      </nav>
+      <section id="docente" hidden>
+        <h2>Sala del docente</h2>
+        <form id="crear">
+          <label>Clave docente <input name="clave" type="password" required></label>
+          <button disabled>Crear sala</button>
+        </form>
+        <div id="sala" hidden>
+          <h3>Código para unirse</h3>
+          <strong id="codigo"></strong>
+          <h3>Jugadores</h3>
+          <p id="espera">Esperando al primer jugador…</p>
+          <ul id="lista" aria-live="polite"></ul>
+        </div>
+      </section>
+      <section id="jugador" hidden>
+        <h2>Unirse a una sala</h2>
+        <form id="unirse">
+          <label>Código de sala <input name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+          <label>Seudónimo <input name="nombre" maxlength="32" required></label>
+          <button disabled>Unirse</button>
+        </form>
+      </section>
+      <p id="aviso" role="status"></p>
+    </main>
+  </body>
+</html>
