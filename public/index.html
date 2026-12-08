@@ -7,11 +7,18 @@
     <link rel="stylesheet" href="/estilos.css">
     <script src="/socket.io/socket.io.js" defer></script>
     <script src="/conexion.js" defer></script>
+    <script src="/cuestionario.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Cuestionario en tiempo real</h1>
+    <header class="barra">
+      <div class="barra-interior">
+      <h1 id="portada">Cuestionario en tiempo real</h1>
+      <strong id="sala-activa" hidden></strong>
       <p id="estado" role="status">Conectando…</p>
+      </div>
+    </header>
+    <main>
+      <div id="vestibulo">
       <nav aria-label="Elegir rol">
         <a href="/docente">Soy docente</a>
         <a href="/jugador">Soy jugador</a>
@@ -20,14 +27,40 @@
         <h2>Sala del docente</h2>
         <form id="crear">
           <label>Clave docente <input name="clave" type="password" required></label>
+          <button id="cargar-cuestionarios" type="button" disabled>Cargar mis cuestionarios</button>
+          <label>Cuestionario
+            <select id="cuestionario" required>
+              <option value="">Carga o crea un cuestionario</option>
+            </select>
+          </label>
           <button disabled>Crear sala</button>
         </form>
+        <details id="editor" hidden>
+          <summary>Crear cuestionario</summary>
+          <form id="guardar-cuestionario">
+            <label>Título <input name="titulo" maxlength="120" required></label>
+            <div id="preguntas-editor"></div>
+            <button id="agregar-pregunta" type="button">Agregar pregunta</button>
+            <button>Guardar cuestionario</button>
+          </form>
+          <p id="estado-editor" role="status"></p>
+        </details>
+        <details>
+          <summary>Consultar resultados anteriores</summary>
+          <form id="consultar">
+            <label>Clave docente <input type="password" name="clave" required></label>
+            <label>Código de la sala <input name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+            <button disabled>Consultar</button>
+          </form>
+          <div id="historial" aria-live="polite"></div>
+        </details>
         <div id="sala" hidden>
           <h3>Código para unirse</h3>
           <strong id="codigo"></strong>
           <h3>Jugadores</h3>
           <p id="espera">Esperando al primer jugador…</p>
           <ul id="lista" aria-live="polite"></ul>
+          <button id="iniciar">Iniciar cuestionario</button>
         </div>
       </section>
       <section id="jugador" hidden>
@@ -37,6 +70,16 @@
           <label>Seudónimo <input name="nombre" maxlength="32" required></label>
           <button disabled>Unirse</button>
         </form>
+      </section>
+      </div>
+      <section id="ronda" hidden>
+        <p id="tiempo"></p>
+        <p id="progreso"></p>
+        <h2 id="pregunta" tabindex="-1"></h2>
+        <div id="opciones"></div>
+        <button id="cerrar" hidden>Cerrar pregunta</button>
+        <button id="siguiente" hidden>Siguiente pregunta</button>
+        <ol id="resultados"></ol>
       </section>
       <p id="aviso" role="status"></p>
     </main>

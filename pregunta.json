@@ -1,0 +1,5 @@
+{
+  "enunciado": "¿Qué comando muestra la memoria disponible en Linux?",
+  "opciones": ["df -h", "free -h", "pwd", "whoami"],
+  "correcta": 1
+}

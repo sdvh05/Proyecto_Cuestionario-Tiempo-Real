@@ -32,8 +32,28 @@ Se probó adaptador puente, pero la VM no recibió IPv4 por DHCP. Con NAT obtuvo
 
 ## Pendientes de la entrega
 
-- Desplegar el código del repositorio con Socket.IO detrás de Nginx y un servicio `systemd` ejecutado por un usuario sin privilegios. Verificar el arranque tras reiniciar.
+- Ejecutar el despliegue del servicio en la VM y verificar el arranque tras reiniciar.
 - Definir una IP estable para la demo, revisar firewall y permisos, y comprobar SSH desde otra computadora autorizada. La regla SSH actual está limitada al anfitrión Windows.
 - Probar un respaldo y su restauración, verificar la persistencia y completar la prueba con diez clientes independientes en la red de la universidad.
 
 [ISO oficial de Ubuntu Server](https://releases.ubuntu.com/24.04/)
+
+## Servicio y resultados en WEB_CASA
+
+1. Termina cualquier partida activa. Si el despliegue anterior sigue ejecutando Node en primer plano, pulsa Ctrl+C en esa terminal.
+2. Desde PowerShell, en la raíz del repositorio, ejecuta `.\deploy\web-casa.ps1`. El instalador copia la aplicación a Ubuntu, prepara el esquema `juego` de la base `cuestionario` y habilita el servicio `cuestionario.service` para el arranque. Requiere el rol PostgreSQL existente `cuestionario_app` y autenticación local `peer` por socket Unix para la cuenta Linux del mismo nombre.
+3. En Ubuntu, consulta la clave docente con `sudo cat /etc/cuestionario.env`. El instalador la genera una vez y el archivo es de lectura exclusiva para root. Puedes cerrar SSH después de instalar.
+4. Abre `http://192.168.3.120:8082/docente` y crea una sala. Anota el código antes de jugar desde `/jugador`. Al cerrar la pregunta, el servidor guarda en PostgreSQL la pregunta utilizada, las opciones y la clasificación antes de mostrar el resultado.
+5. Tras terminar la ronda, reinicia el servicio con `sudo systemctl restart cuestionario`. Abre de nuevo la vista docente, despliega **Consultar resultados anteriores** e introduce la clave y el código. Comprueba que se conservan los nombres y puntos. Para verificar el arranque automático, repite la consulta después de reiniciar Ubuntu.
+
+Para inspeccionar la unidad usa `systemctl status cuestionario --no-pager`, `systemctl is-enabled cuestionario` y `sudo journalctl -u cuestionario -n 50 --no-pager`. La aplicación escucha en `127.0.0.1:3001`. Las salas abiertas viven en memoria. PostgreSQL conserva las rondas terminadas. En Windows, ejecutar Node sin `PGDATABASE` mantiene el modo de demostración en memoria.
+
+### Crear y jugar cuestionarios
+
+Actualiza Ubuntu ejecutando otra vez `.\deploy\web-casa.ps1` desde Windows. El esquema se actualiza conservando los resultados anteriores.
+
+1. En la vista docente, introduce la clave y pulsa **Cargar mis cuestionarios**.
+2. Abre **Crear cuestionario**, completa el título y al menos diez preguntas. Cada pregunta tiene cuatro opciones, una respuesta correcta y un tiempo de 5 a 300 segundos. Pulsa **Guardar cuestionario**.
+3. Selecciona el cuestionario guardado y pulsa **Crear sala**. Cuando entren los jugadores, pulsa **Iniciar cuestionario**.
+4. Tras cada pregunta se muestra la clasificación acumulada. Cada acierto suma un punto. El docente puede cerrar una pregunta antes de tiempo y pulsar **Siguiente pregunta** cuando aparezca la clasificación.
+5. La última pregunta muestra la clasificación final. Los cuestionarios guardados y los resultados de cada pregunta quedan en PostgreSQL. Puedes recuperar los resultados por código en **Consultar resultados anteriores**. Las rondas anteriores de una sola pregunta siguen disponibles allí.

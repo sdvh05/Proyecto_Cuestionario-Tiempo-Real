@@ -1,0 +1,22 @@
+[Unit]
+Description=Cuestionario en tiempo real
+After=network.target postgresql.service
+Wants=postgresql.service
+StartLimitIntervalSec=0
+
+[Service]
+User=cuestionario_app
+WorkingDirectory=/opt/cuestionario/actual
+ExecStart=/opt/node-v24.23.0-linux-x64/bin/node server.js
+Environment=APP_HOST=127.0.0.1 PORT=3001
+Environment=PGHOST=/var/run/postgresql PGPORT=5432 PGDATABASE=cuestionario PGUSER=cuestionario_app
+EnvironmentFile=/etc/cuestionario.env
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
