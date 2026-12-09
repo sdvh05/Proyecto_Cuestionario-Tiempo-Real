@@ -4,7 +4,8 @@
   "description": "Proyecto de Sistemas Operativos II. El docente crea una sala con un código\r y los jugadores se unen desde sus navegadores para responder preguntas\r en tiempo real.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",

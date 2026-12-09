@@ -64,7 +64,24 @@ El mismo script sirve para las redes de casa y universidad. Nginx reconoce el ac
 
 El docente dispone de **Cerrar sala** durante la espera, las preguntas y la clasificación. Tras confirmar, el servidor cierra y guarda la pregunta activa antes de liberar la sala. Si PostgreSQL falla, muestra un aviso y permite reintentar. Los jugadores vuelven al formulario de ingreso. Los resultados ya guardados se consultan por código. El docente puede crear otra sala desde la misma página.
 
-Si el docente se desconecta o recarga, la sala se libera y se cancela la pregunta abierta. Para guardar esa pregunta antes de salir, utiliza **Cerrar sala**. El avance entre preguntas es manual. Cuando todos responden, la pregunta se cierra automáticamente.
+La versión local actual conserva la sala durante 120 segundos desde que Socket.IO detecta la desconexión del docente. Una recarga o reconexión en la misma pestaña recupera su control y la vista actual; los temporizadores siguen funcionando. Si no regresa, se intenta guardar la pregunta abierta y se libera la sala. Ante un fallo de ese guardado se informa del error y se conservan los resultados ya guardados. Usa **Cerrar sala** para finalizar voluntariamente con posibilidad de reintentar el guardado. Este nuevo comportamiento todavía requiere despliegue y comprobación en Ubuntu.
+
+El avance entre preguntas continúa siendo manual. El cierre anticipado considera solamente a los jugadores conectados y exige que al menos uno siga conectado; si todos salen, se respeta el temporizador original. Los desconectados conservan sus respuestas y puntos y pueden recuperar su sesión desde la misma pestaña. El docente ve el estado de conexión durante toda la partida.
+
+### Pendientes de reconexión en Ubuntu
+
+El 8 de diciembre de 2026 se ejecutaron 22 pruebas automatizadas locales en Windows, con resultado satisfactorio. Usaron sockets reales y almacenamiento de prueba en memoria; no se verificó PostgreSQL real ni se accedió a la VM. La comprobación visual en navegador sigue pendiente. Consulta la matriz y los pasos manuales en [README.md](README.md).
+
+Después de revisar y desplegar los cambios con el procedimiento existente:
+
+- Repetir las recargas de estudiante y docente, y las pérdidas de red, desde PC y teléfono a través de Nginx. Registrar el tiempo entre el corte de red y su detección por Socket.IO; la tolerancia empieza con esa detección.
+- Completar diez preguntas con desconexiones antes y después de responder; comprobar estados, respuestas bloqueadas tras recargar, clasificación y podio.
+- Mantener al docente desconectado más de 120 segundos y verificar el cierre, el rechazo de tokens antiguos y la conservación del historial. Confirmar que el botón **Cerrar sala** sigue guardando la pregunta actual.
+- Con PostgreSQL disponible, comparar nombres, opciones y puntos del historial con los mostrados en la partida. Repetir la consulta después de reiniciar el servicio. No se espera recuperar una sala activa después de reiniciar Node.
+- En un entorno de prueba, comprobar el aviso ante fallo de PostgreSQL y el reintento del cierre voluntario. Si la tolerancia vence durante el fallo, la última pregunta puede quedar sin guardar, pero los registros anteriores deben permanecer.
+- Repetir la competencia con diez clientes independientes y las pruebas de recursos ya pendientes.
+
+La tolerancia se configura con `TOLERANCIA_DOCENTE_SEGUNDOS` (120 si no se define, mayor que 0 y hasta 86400). Si necesitas cambiarla en Ubuntu, termina las salas, añade la variable a `/etc/cuestionario.env` mediante `sudoedit /etc/cuestionario.env` y reinicia el servicio. El archivo ya está cargado por la unidad existente; no hace falta cambiar Nginx, systemd ni los scripts. No copies su contenido ni la clave docente al repositorio. Las sesiones del navegador usan `sessionStorage`: una recarga las conserva, pero una pestaña nueva o un cambio de dirección no garantiza recuperarlas.
 
 ## Respaldo y restauración en Ubuntu
 

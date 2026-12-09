@@ -11,6 +11,49 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server);
 const salas = new Map();
+// Las sesiones viven solamente mientras este proceso de Node siga funcionando.
+const toleranciaDocente = Number(process.env.TOLERANCIA_DOCENTE_SEGUNDOS || 120);
+if (!Number.isFinite(toleranciaDocente) || toleranciaDocente <= 0 || toleranciaDocente > 86400) {
+  throw new Error('TOLERANCIA_DOCENTE_SEGUNDOS debe ser mayor que 0 y no superar 86400.');
+}
+
+function listaJugadores(sala) {
+  if (!sala.docente) return;
+  io.to(sala.docente).emit('lista-jugadores', [...sala.jugadores.values()].map(jugador => ({
+    nombre: jugador.nombre, conectado: jugador.conectado, puntos: jugador.puntos
+  })));
+}
+
+function datosPregunta(ronda, jugador) {
+  return {
+    pregunta: ronda.pregunta.enunciado, opciones: ronda.pregunta.opciones,
+    segundos: ronda.pregunta.segundos, restantesMs: Math.max(0, ronda.limite - Date.now()),
+    numero: ronda.numero, total: ronda.total, rondaId: ronda.id,
+    cerrada: ronda.cerrada, opcion: jugador?.opcion ?? null
+  };
+}
+
+function resultadoPersonal(ronda, jugador) {
+  return { respondio: jugador.opcion !== null, correcta: jugador.opcion === ronda.pregunta.correcta };
+}
+
+function cerrarSiRespondieron(codigo, sala) {
+  const ronda = sala.ronda;
+  if (!ronda || ronda.cerrada) return;
+  const conectados = [...ronda.participantes.values()].filter(jugador => jugador.conectado);
+  // Sin jugadores conectados se respeta el temporizador original.
+  if (conectados.length && conectados.every(jugador => jugador.opcion !== null)) cerrarRonda(codigo, ronda);
+}
+
+function reemplazarConexion(id, codigo, nuevoSocket) {
+  if (!id || id === nuevoSocket.id) return;
+  const anterior = io.sockets.sockets.get(id);
+  if (!anterior) return;
+  delete anterior.data.codigo;
+  delete anterior.data.jugadorId;
+  anterior.leave(codigo);
+  anterior.emit('sesion-reemplazada');
+}
 
 function validarCuestionario(datos) {
   if (typeof datos?.titulo !== 'string' || !datos.titulo.trim() || datos.titulo.length > 120) {
@@ -52,24 +95,23 @@ function cerrarRonda(codigo, ronda) {
       for (const jugador of ronda.participantes.values()) {
         if (jugador.opcion === ronda.pregunta.correcta) jugador.puntos++;
       }
+      ronda.resultado = {
+        correcta: ronda.pregunta.opciones[ronda.pregunta.correcta],
+        indiceCorrecta: ronda.pregunta.correcta,
+        numero: ronda.numero, total: ronda.total, terminada: ronda.numero === ronda.total,
+        resultados: resultados.map(({ nombre, puntos }) => ({ nombre, puntos }))
+      };
       if (salas.get(codigo)?.ronda === ronda) {
-        io.to(codigo).emit('ronda-cerrada', {
-          correcta: ronda.pregunta.opciones[ronda.pregunta.correcta],
-          indiceCorrecta: ronda.pregunta.correcta,
-          numero: ronda.numero, total: ronda.total, terminada: ronda.numero === ronda.total,
-          resultados: resultados.map(({ nombre, puntos }) => ({ nombre, puntos }))
-        });
-        for (const [id, jugador] of ronda.participantes) {
-          io.to(id).emit('resultado-personal', {
-            respondio: jugador.opcion !== null,
-            correcta: jugador.opcion === ronda.pregunta.correcta
-          });
+        io.to(codigo).emit('ronda-cerrada', ronda.resultado);
+        for (const jugador of ronda.participantes.values()) {
+          if (jugador.socketId) io.to(jugador.socketId).emit('resultado-personal', resultadoPersonal(ronda, jugador));
         }
+        listaJugadores(salas.get(codigo));
       }
       return true;
     } catch (error) {
       console.error('Guardado de partida:', error.message);
-      if (salas.get(codigo)?.ronda === ronda) {
+      if (salas.get(codigo)?.ronda === ronda && salas.get(codigo).docente) {
         io.to(salas.get(codigo).docente).emit('aviso', 'Falló el guardado. Pulsa Cerrar pregunta para reintentar.');
       }
       return false;
@@ -80,19 +122,33 @@ function cerrarRonda(codigo, ronda) {
   return ronda.guardado;
 }
 
-function liberarSala(codigo) {
+function liberarSala(codigo, motivo = 'El docente cerró la sala.') {
   const sala = salas.get(codigo);
   if (!sala) return;
   salas.delete(codigo);
+  clearTimeout(sala.temporizadorDocente);
   if (sala.ronda) clearTimeout(sala.ronda.temporizador);
-  io.to(codigo).emit('sala-cerrada');
-  for (const id of [sala.docente, ...sala.jugadores.keys()]) {
+  io.to(codigo).emit('sala-cerrada', motivo);
+  for (const id of [sala.docente, ...[...sala.jugadores.values()].map(jugador => jugador.socketId)]) {
     const participante = io.sockets.sockets.get(id);
     if (participante) {
       delete participante.data.codigo;
+      delete participante.data.jugadorId;
       participante.leave(codigo);
     }
   }
+}
+
+async function vencerTolerancia(codigo, sala) {
+  if (salas.get(codigo) !== sala || sala.docente) return;
+  sala.expirada = true;
+  sala.cerrando = true;
+  const guardada = !sala.ronda || await cerrarRonda(codigo, sala.ronda);
+  // Un fallo de PostgreSQL no retiene indefinidamente una sala abandonada.
+  // Las rondas que ya fueron guardadas permanecen en el historial.
+  if (salas.get(codigo) === sala) liberarSala(codigo, guardada
+    ? 'La sala se cerró porque el docente no regresó a tiempo.'
+    : 'La sala se cerró por ausencia del docente. No se pudo guardar la última pregunta.');
 }
 const claveTemporal = !process.env.CLAVE_DOCENTE;
 const claveDocente = process.env.CLAVE_DOCENTE || randomBytes(9).toString('base64url');
@@ -155,14 +211,16 @@ io.on('connection', (socket) => {
       const cuestionario = await obtenerCuestionario(datos.cuestionarioId);
       if (!cuestionario) return socket.emit('aviso', 'No se encontró el cuestionario.');
       validarCuestionario(cuestionario);
-      if (!socket.connected) return;
+      if (!socket.connected || socket.data.codigo) return;
       let codigo;
       do {
         codigo = String(randomInt(100000, 1000000));
       } while (salas.has(codigo));
-      salas.set(codigo, { docente: socket.id, jugadores: new Map(), cuestionario, indice: -1, partidaId: randomUUID() });
+      const token = randomBytes(32).toString('hex');
+      salas.set(codigo, { docente: socket.id, tokenDocente: token, jugadores: new Map(), cuestionario, indice: -1, partidaId: randomUUID() });
       socket.data.codigo = codigo;
       socket.join(codigo);
+      socket.emit('sesion', { rol: 'docente', codigo, token });
       socket.emit('sala-creada', codigo);
     } catch (error) {
       console.error('Creación de sala:', error.message);
@@ -182,11 +240,57 @@ io.on('connection', (socket) => {
     if (!nombre || nombre.length > 32) {
       return socket.emit('aviso', 'Escribe un seudónimo de 1 a 32 caracteres.');
     }
+    if ([...sala.jugadores.values()].some(jugador => jugador.nombre.toLocaleLowerCase('es') === nombre.toLocaleLowerCase('es'))) {
+      return socket.emit('aviso', 'Ese seudónimo ya está en uso. Para recuperar tu lugar utiliza la pestaña original.');
+    }
+    const id = randomUUID();
+    const token = randomBytes(32).toString('hex');
+    socket.data.codigo = datos.codigo;
+    socket.data.jugadorId = id;
+    socket.join(datos.codigo);
+    sala.jugadores.set(id, { nombre, token, socketId: socket.id, conectado: true, opcion: null, puntos: 0 });
+    socket.emit('sesion', { rol: 'jugador', codigo: datos.codigo, token });
+    socket.emit('ingreso-confirmado', datos.codigo);
+    listaJugadores(sala);
+  });
+
+  socket.on('recuperar-sesion', (datos) => {
+    const sala = salas.get(datos?.codigo);
+    const rechazar = () => socket.emit('sesion-invalida', 'La sesión ya no está disponible. La sala pudo cerrar o el servidor reiniciarse.');
+    if (!sala || sala.expirada || typeof datos.token !== 'string' || !/^[a-f0-9]{64}$/.test(datos.token)) return rechazar();
+    if (socket.data.codigo && socket.data.codigo !== datos.codigo) return rechazar();
+    let jugador;
+    if (datos.rol === 'docente' && datos.token === sala.tokenDocente) {
+      if (!sala.docente && Date.now() >= sala.limiteDocente) return rechazar();
+      if (socket.data.jugadorId) return rechazar();
+      reemplazarConexion(sala.docente, datos.codigo, socket);
+      clearTimeout(sala.temporizadorDocente);
+      sala.docente = socket.id;
+      sala.limiteDocente = null;
+    } else if (datos.rol === 'jugador') {
+      const entrada = [...sala.jugadores.entries()].find(([, participante]) => participante.token === datos.token);
+      if (!entrada || sala.docente === socket.id || (socket.data.jugadorId && socket.data.jugadorId !== entrada[0])) return rechazar();
+      jugador = entrada[1];
+      reemplazarConexion(jugador.socketId, datos.codigo, socket);
+      jugador.socketId = socket.id;
+      jugador.conectado = true;
+      socket.data.jugadorId = entrada[0];
+    } else return rechazar();
     socket.data.codigo = datos.codigo;
     socket.join(datos.codigo);
-    sala.jugadores.set(socket.id, nombre);
-    socket.emit('ingreso-confirmado', datos.codigo);
-    io.to(sala.docente).emit('lista-jugadores', [...sala.jugadores.values()]);
+    socket.emit('sesion-recuperada', { codigo: datos.codigo, nombre: jugador?.nombre, puntos: jugador?.puntos });
+    listaJugadores(sala);
+    if (sala.ronda) {
+      socket.emit('pregunta', datosPregunta(sala.ronda, jugador));
+      if (sala.ronda.publicada) {
+        socket.emit('ronda-cerrada', sala.ronda.resultado);
+        if (jugador) socket.emit('resultado-personal', resultadoPersonal(sala.ronda, jugador));
+      } else if (sala.ronda.cerrada) {
+        socket.emit('aviso', datos.rol === 'docente'
+          ? 'Pregunta cerrada. Si el guardado no termina, pulsa Cerrar pregunta para reintentar.'
+          : 'Pregunta cerrada. Esperando la clasificación.');
+      }
+    }
   });
 
   socket.on('iniciar-ronda', () => {
@@ -196,10 +300,7 @@ io.on('connection', (socket) => {
     if (sala.ronda && !sala.ronda.publicada) return;
     if (sala.indice + 1 >= sala.cuestionario.preguntas.length) return;
     if (!sala.jugadores.size) return socket.emit('aviso', 'Espera a que entre un jugador.');
-    const participantes = sala.ronda?.participantes || new Map();
-    if (!sala.ronda) {
-      for (const [id, nombre] of sala.jugadores) participantes.set(id, { nombre, opcion: null, puntos: 0 });
-    }
+    const participantes = sala.jugadores;
     for (const jugador of participantes.values()) jugador.opcion = null;
     const preguntaActual = sala.cuestionario.preguntas[++sala.indice];
     const milisegundos = preguntaActual.segundos * 1000;
@@ -210,17 +311,14 @@ io.on('connection', (socket) => {
     };
     sala.ronda = ronda;
     ronda.temporizador = setTimeout(() => cerrarRonda(codigo, ronda), milisegundos);
-    io.to(codigo).emit('pregunta', {
-      pregunta: preguntaActual.enunciado, opciones: preguntaActual.opciones, segundos: preguntaActual.segundos,
-      numero: ronda.numero, total: ronda.total, rondaId: ronda.id
-    });
+    io.to(codigo).emit('pregunta', datosPregunta(ronda));
   });
 
   socket.on('responder', (datos) => {
     const sala = salas.get(socket.data.codigo);
     const ronda = sala?.ronda;
-    const jugador = ronda?.participantes.get(socket.id);
-    if (!jugador) return;
+    const jugador = ronda?.participantes.get(socket.data.jugadorId);
+    if (!jugador || jugador.socketId !== socket.id || !jugador.conectado) return;
     const opcion = datos?.opcion;
     if (datos?.rondaId !== ronda.id) {
       return socket.emit('aviso', 'Esa respuesta pertenece a otra pregunta.');
@@ -229,10 +327,8 @@ io.on('connection', (socket) => {
     if (jugador.opcion !== null) return socket.emit('aviso', 'Tu respuesta ya fue registrada.');
     if (!Number.isInteger(opcion) || opcion < 0 || opcion >= ronda.pregunta.opciones.length) return;
     jugador.opcion = opcion;
-    socket.emit('respuesta-recibida');
-    if ([...ronda.participantes.values()].every(participante => participante.opcion !== null)) {
-      cerrarRonda(socket.data.codigo, ronda);
-    }
+    socket.emit('respuesta-recibida', { opcion });
+    cerrarSiRespondieron(socket.data.codigo, sala);
   });
 
   socket.on('cerrar-ronda', () => {
@@ -247,7 +343,8 @@ io.on('connection', (socket) => {
     sala.cerrando = true;
     if (sala.ronda && !await cerrarRonda(codigo, sala.ronda)) {
       sala.cerrando = false;
-      return socket.emit('aviso', 'No se pudo guardar la pregunta. Pulsa Cerrar sala para reintentar.');
+      if (sala.docente) io.to(sala.docente).emit('aviso', 'No se pudo guardar la pregunta. Pulsa Cerrar sala para reintentar.');
+      return;
     }
     if (salas.get(codigo) === sala) liberarSala(codigo);
   });
@@ -257,20 +354,34 @@ io.on('connection', (socket) => {
     const sala = salas.get(codigo);
     if (!sala) return;
     if (sala.docente === socket.id) {
-      liberarSala(codigo);
+      sala.docente = null;
+      sala.limiteDocente = Date.now() + toleranciaDocente * 1000;
+      sala.temporizadorDocente = setTimeout(() => vencerTolerancia(codigo, sala), toleranciaDocente * 1000);
       return;
     }
-    sala.jugadores.delete(socket.id);
-    io.to(sala.docente).emit('lista-jugadores', [...sala.jugadores.values()]);
+    const jugador = sala.jugadores.get(socket.data.jugadorId);
+    if (!jugador || jugador.socketId !== socket.id) return;
+    jugador.conectado = false;
+    jugador.socketId = null;
+    listaJugadores(sala);
+    cerrarSiRespondieron(codigo, sala);
   });
 });
 
-comprobarBase().then(() => {
-  server.listen(port, host, () => {
-    console.log(`Servidor disponible en http://${host}:${server.address().port}`);
-    if (claveTemporal) console.log(`Clave docente temporal: ${claveDocente}`);
+async function iniciarServidor() {
+  await comprobarBase();
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, resolve);
   });
-}).catch(error => {
+  console.log(`Servidor disponible en http://${host}:${server.address().port}`);
+  if (claveTemporal) console.log(`Clave docente temporal: ${claveDocente}`);
+  return server;
+}
+
+if (require.main === module) iniciarServidor().catch(error => {
   console.error('Error al conectar con PostgreSQL:', error.message);
   process.exit(1);
 });
+
+module.exports = { iniciarServidor, io, server };

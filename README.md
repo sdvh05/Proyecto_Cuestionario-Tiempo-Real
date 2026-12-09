@@ -32,3 +32,82 @@ y el siguiente paso de desarrollo.
 Ejecuta `npm ci` y `npm start`. Abre `http://127.0.0.1:3001/docente` y usa la clave temporal que imprime el servidor. Carga tus cuestionarios, crea uno de al menos diez preguntas y abre una sala. El jugador entra por `http://127.0.0.1:3001/jugador`.
 
 En Windows, usa `npm.cmd` si PowerShell restringe la ejecución de `npm.ps1`. El modo local sin `PGDATABASE` conserva los cuestionarios y salas en memoria. En Ubuntu, el servicio usa PostgreSQL y conserva los cuestionarios y resultados. Los comandos de despliegue, cierre de sala, respaldo y restauración están en [README_VM.md](README_VM.md).
+
+## Desconexión y recuperación de la partida
+
+- El docente ve la lista de jugadores con su conexión y puntos tanto en la espera como durante las preguntas y la clasificación.
+- Un jugador desconectado conserva su seudónimo, respuesta y puntos. La pregunta termina anticipadamente cuando todos los jugadores **conectados** han respondido. Si no queda ninguno conectado, termina con el temporizador original.
+- Al recargar o recuperar la conexión, el navegador solicita automáticamente su sesión. Recupera la espera, la pregunta con el tiempo que realmente queda, o la clasificación y el podio. Una respuesta registrada continúa bloqueada.
+- La desconexión del docente inicia una tolerancia de **120 segundos**, contados desde que Socket.IO detecta la desconexión. Las preguntas siguen con su tiempo original. Si vuelve dentro del plazo, recupera el control y se cancela ese vencimiento.
+- Al vencer el plazo se intenta guardar la pregunta actual y se cierra la sala. Si falla ese guardado, se registra el error, se avisa a los jugadores y se libera la sala; los resultados ya guardados permanecen. El cierre voluntario conserva su comportamiento: si falla el guardado, permite reintentar.
+
+El servidor genera un identificador interno por jugador y un token aleatorio de 32 bytes para cada sesión de jugador o docente. El ID del socket solo señala su conexión actual. El token docente es distinto de los tokens de los jugadores y no se publica en listas, clasificaciones ni historial. Conocer el código y un seudónimo no permite recuperar una sesión. Se rechazan seudónimos repetidos en la misma sala, incluso si su jugador está desconectado.
+
+El navegador guarda `{ rol, codigo, token }` en `sessionStorage`, separado por rol y pestaña. La recuperación funciona en la misma pestaña y dirección de la aplicación; conserva el token al recargar y durante pérdidas de red. Cerrar la pestaña, borrar sus datos o cambiar de navegador/dirección puede perder esa sesión. Si dos conexiones presentan el mismo token, la más reciente recibe el control y la anterior deja la sala. Los tokens se eliminan del navegador al cerrar la sala o recibir una sesión inválida. No se almacena la clave docente.
+
+Las salas y sesiones activas siguen viviendo en memoria: **reiniciar Node.js no recupera partidas activas**. PostgreSQL mantiene los cuestionarios y los resultados de las preguntas guardadas. Sin `PGDATABASE`, las partidas funcionan como demostración, pero los resultados no se guardan ni se pueden consultar en el historial.
+
+### Configurar la tolerancia local
+
+En PowerShell, desde la raíz de este repositorio:
+
+```powershell
+$env:TOLERANCIA_DOCENTE_SEGUNDOS = '120'
+npm.cmd start
+```
+
+La variable admite un número mayor que cero y hasta 86400 segundos; si no existe, usa 120. Para probar el vencimiento más rápido puedes usar `10` antes de arrancar. Cambiarla requiere reiniciar el proceso; hazlo antes de abrir salas. Para volver al valor predeterminado, usa `Remove-Item Env:TOLERANCIA_DOCENTE_SEGUNDOS` en esa terminal. No hace falta modificar Nginx ni systemd.
+
+## Pruebas locales
+
+Con Node.js 24, desde la raíz del repositorio:
+
+```powershell
+npm.cmd ci
+npm.cmd test
+```
+
+Las pruebas usan `node:test`, el cliente ya distribuido por Socket.IO y el WebSocket nativo de Node, sin dependencias adicionales. Arrancan un servidor aislado en un puerto libre, con una clave aleatoria y tolerancia de 1.5 segundos. No usan las credenciales ni la base del entorno. Las preguntas usadas para comprobar el temporizador duran cinco segundos.
+
+Verificación del 8 de diciembre de 2026 en Windows con Node.js 24.11.0: **22 pruebas superadas, cero fallos**. También pasaron `node --check` para los tres archivos JavaScript modificados y `git diff --check`.
+
+| Escenario solicitado | Evidencia local automatizada |
+|---|---|
+| 1. Estudiante sale antes de responder | Conserva su registro; los conectados pueden cerrar anticipadamente |
+| 2. Estudiante sale después de responder | La respuesta y el punto se incluyen en el resultado |
+| 3. Recarga durante la pregunta | Un nuevo socket con el token recupera la misma pregunta y menos tiempo restante |
+| 4. Regreso después de terminar | Recupera clasificación, selección y resultado personal |
+| 5. Segundo intento tras reconectar | El servidor rechaza cambiar la respuesta |
+| 6. Desconexiones simultáneas | Sin jugadores conectados espera el temporizador; con conectados que respondieron cierra |
+| 7. Recarga del docente | Transfiere control a un nuevo socket y revoca el anterior |
+| 8. Pérdida temporal del docente | El reloj sigue; al regresar recibe la clasificación y se cancela el vencimiento |
+| 9. Vencimiento de tolerancia | Intenta guardar, libera sala y rechaza los tokens antiguos |
+| 10. Cierre voluntario | Guarda y permite crear otra sala; también prueba fallo de guardado y reintento tras recargar |
+| 11. Cuestionario de diez preguntas | Completa diez rondas con reconexiones y puntajes finales de 10 y 5 |
+| 12. Persistencia existente | Comprueba los diez datos entregados al guardado y el contrato SQL; **no verifica PostgreSQL real** |
+
+Las pruebas también cubren recuperación en la espera y en una pregunta posterior, conexiones duplicadas, intentos de suplantación, guardado pendiente, errores de almacenamiento y las rutas HTTP. El guardado se sustituye por un registro de prueba en memoria; una prueba separada ejecuta `almacenamiento.js` con un `Pool` de prueba y revisa la consulta parametrizada e idempotente. Esto no demuestra escritura ni lectura en un servidor PostgreSQL.
+
+**Pendiente:** recargas y estados visuales en un navegador real (no disponible en la herramienta de esta sesión), PostgreSQL real y funcionamiento por Nginx en Ubuntu. Las pruebas de sockets simulan una recarga mediante una conexión nueva; no ejecutan el DOM ni `sessionStorage` del navegador. No se accedió a la VM ni se cambió su configuración.
+
+### Comprobación manual en navegador
+
+1. Ejecuta `npm.cmd start`, abre `/docente`, usa la clave temporal y crea un cuestionario de diez preguntas. Usa 30–60 segundos por pregunta para tener tiempo de comprobar las recargas. Abre `/jugador` en dos pestañas independientes y únelas con seudónimos diferentes.
+2. Inicia la pregunta. Desconecta la red de una pestaña de jugador desde las herramientas del navegador; espera a que el docente la marque **Desconectado**. Responde desde la otra: debe aparecer la clasificación. Repite después de que el jugador que sale ya haya respondido y comprueba su punto.
+3. En otra pregunta, pulsa F5 en un jugador antes de responder: debe regresar sin pedir código ni nombre y con menos tiempo. Responde, vuelve a recargar y verifica que conserva la opción elegida y no habilita otra respuesta. Mantén al otro jugador sin responder para que la pregunta siga abierta.
+4. Deja desconectado un jugador hasta la clasificación y reconéctalo. Comprueba su selección y puntos. Avanza a otra pregunta y verifica que puede responder normalmente. Repite desconectando a todos sin responder: la pregunta debe esperar su tiempo original.
+5. Pulsa F5 en el docente durante la espera, una pregunta y la clasificación. Debe conservar el código, la lista y los controles correspondientes. Repite perdiendo temporalmente su red: los jugadores deben continuar y el docente debe recuperar el estado actual al volver dentro de la tolerancia.
+6. Para comprobar el vencimiento, desconecta al docente y espera más que la tolerancia desde que el servidor detecta su salida. Los jugadores deben volver al ingreso con el motivo del cierre. Al regresar, el docente debe recibir sesión no disponible. Puedes preparar previamente un servidor con tolerancia de diez segundos para acortar la prueba.
+7. Crea otra sala y usa **Cerrar sala**, confirma y verifica que todos vuelven al ingreso. Comprueba también el cierre desde la espera y la clasificación. Completa después las diez preguntas para revisar el podio y la puntuación acumulada.
+8. En un entorno de prueba con PostgreSQL configurado, consulta los resultados por código, compara respuestas y puntos, y repite después de reiniciar Node. Se espera recuperar el historial, no la sala activa. Sigue los pendientes de [README_VM.md](README_VM.md) para la verificación en Ubuntu.
+
+## Archivos de esta mejora
+
+- `server.js`: identidades y tokens de sesión, control exclusivo por conexión, estado de jugadores, reconstrucción de la vista, cierre anticipado y vencimiento del docente. Exporta el arranque para las pruebas; `npm start` mantiene el arranque habitual.
+- `public/conexion.js`: sesión por pestaña, reconexión automática, selección y reloj restaurados, estados de jugadores y controles bloqueados mientras se recupera la sesión.
+- `public/cuestionario.js`: mantiene oculto el editor cuando ya existe una sesión de sala.
+- `public/index.html`: ubica la lista de participantes fuera del vestíbulo para verla durante toda la partida, conservando los estilos existentes.
+- `package.json` y `test/`: comando y pruebas de integración, permisos y contrato del almacenamiento.
+- `README.md`, `README_VM.md` y `CONTEXTO_PROYECTO.md`: comportamiento, pruebas y pendientes de despliegue.
+
+`almacenamiento.js`, el esquema PostgreSQL, las dependencias y los archivos de despliegue permanecen sin cambios.

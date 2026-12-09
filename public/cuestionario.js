@@ -43,7 +43,7 @@ socket.on('cuestionarios', cuestionarios => {
     selectorCuestionario.add(new Option(`${cuestionario.titulo} · ${cuestionario.cantidad} preguntas`, cuestionario.id));
   }
   selectorCuestionario.value = seleccionado;
-  editor.hidden = false;
+  editor.hidden = Boolean(sesion);
   if (!cuestionarios.length) editor.open = true;
 });
 formularioCuestionario.addEventListener('submit', evento => {
