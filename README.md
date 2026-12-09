@@ -88,7 +88,11 @@ Verificación del 8 de diciembre de 2026 en Windows con Node.js 24.11.0: **22 pr
 
 Las pruebas también cubren recuperación en la espera y en una pregunta posterior, conexiones duplicadas, intentos de suplantación, guardado pendiente, errores de almacenamiento y las rutas HTTP. El guardado se sustituye por un registro de prueba en memoria; una prueba separada ejecuta `almacenamiento.js` con un `Pool` de prueba y revisa la consulta parametrizada e idempotente. Esto no demuestra escritura ni lectura en un servidor PostgreSQL.
 
-**Pendiente:** recargas y estados visuales en un navegador real (no disponible en la herramienta de esta sesión), PostgreSQL real y funcionamiento por Nginx en Ubuntu. Las pruebas de sockets simulan una recarga mediante una conexión nueva; no ejecutan el DOM ni `sessionStorage` del navegador. No se accedió a la VM ni se cambió su configuración.
+En la revisión del 9 de diciembre de 2026 se repitieron las 22 pruebas sobre la combinación del PR y el commit del operador. También se verificó en Chrome la recarga del jugador después de responder, el bloqueo de la selección, la recuperación de la clasificación, la recarga del docente, el avance y el cierre.
+
+Se completó además una partida de diez preguntas contra PostgreSQL 15 temporal, con reconexiones de jugador y docente, puntajes finales de 10 y 5, un registro por pregunta e historial recuperado después de reiniciar Node. Se comprobó que los tokens de sesión quedan excluidos del historial. Esta prueba adicional usó PostgreSQL real en Windows.
+
+**Pendiente en Ubuntu:** comprobar los escenarios por Nginx con PostgreSQL 16 y dispositivos reales, incluida la pérdida de red y el vencimiento de la tolerancia docente. Las 22 pruebas de `npm test` continúan usando almacenamiento de prueba. La matriz anterior describe su alcance.
 
 ### Comprobación manual en navegador
 

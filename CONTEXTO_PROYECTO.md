@@ -18,16 +18,16 @@ Construir un cuestionario web para Sistemas Operativos II. El docente crea una s
 - La cuenta `cuestionario_app` se conecta a la base `cuestionario`.
 - En la VM, `~/prueba-express` contiene un prototipo de diagnóstico. Express escucha en `127.0.0.1:3000` y `/api/health` ejecuta `SELECT 1`.
 - En casa se comprobó el juego desde la PC y el teléfono a través de WEB_CASA, Nginx y Socket.IO. En la universidad se verificó previamente la página de Nginx desde dos dispositivos.
-- El instalador habilita `cuestionario.service` con usuario Linux sin privilegios. Se confirmó la instalación del servicio en Ubuntu. Falta registrar la prueba de reinicio de la VM y la consulta de un resultado anterior.
-- La aplicación permite guardar cuestionarios de diez o más preguntas en PostgreSQL, crear salas y acumular puntos. El servidor valida el tiempo y las respuestas. En la versión local actual, cuando todos los jugadores conectados responden y queda al menos uno conectado, cierra la pregunta y permite avanzar manualmente. Si todos se desconectan, mantiene el temporizador original.
+- El instalador habilita `cuestionario.service` con usuario Linux sin privilegios. Se confirmó la instalación del servicio en Ubuntu. El usuario también confirmó que, después de ejecutar `sudo reboot`, pudo abrir la aplicación y consultar el historial de la sala `989620`.
+- La aplicación permite guardar cuestionarios de diez o más preguntas en PostgreSQL, crear salas y acumular puntos. El servidor valida el tiempo y las respuestas. Cuando todos los jugadores conectados responden y queda al menos uno conectado, cierra la pregunta y permite avanzar manualmente. Si todos se desconectan, mantiene el temporizador original.
 - El cierre explícito de sala está preparado en el repositorio y pendiente de confirmación de su prueba en Ubuntu. El 8 de diciembre de 2026 se ejecutaron los scripts de respaldo y restauración en Ubuntu. Se recuperaron un cuestionario, once preguntas terminadas y clasificaciones con sus puntajes en una base de pruebas.
 - La configuración reproducible de la VM está en [README_VM.md](README_VM.md).
+- Se confirmó que `cuestionario_app` carece de permisos sudo. UFW está activo con entrada denegada por defecto y reglas de acceso para SSH en 22/tcp y HTTP en 80/tcp. La web y Socket.IO siguieron respondiendo por WEB desde la PC tras activarlo. El usuario informó que funcionan el teléfono y una segunda sesión SSH con el firewall activo.
+- Se confirmó la recuperación automática del servicio tras SIGKILL. El PID cambió de 1582 a 2069, `NRestarts` aumentó de 0 a 1 y el servicio volvió a `active/running` en cinco segundos según journalctl. La web y Socket.IO respondieron por WEB después de recuperarse. El historial original de `989620` conservó sus diez preguntas y la última clasificación de Eztib con 8 puntos, coincidiendo con la última clasificación consultada en la base restaurada.
 
 ## Próximo paso
 
-Revisar los cambios de reconexión y ejecutar la comprobación manual de la interfaz descrita en `README.md`. Después desplegar con el procedimiento existente y verificar los mismos escenarios por Nginx con PostgreSQL real en Ubuntu. No se hicieron commits, pushes ni despliegues durante esta implementación local.
-
-Comparar también el historial restaurado con el original y reunir evidencias del reinicio, permisos, monitoreo y una competencia con diez clientes independientes. La guía operativa y los comandos están en `README_VM.md`.
+Completar la revisión de reconexión y verificar su despliegue por Nginx con PostgreSQL real en Ubuntu. Conservar las evidencias ya confirmadas de reinicio, permisos, recuperación y respaldo. El usuario confirmó la creación de `cuestionario_operador` y la política de sudo; falta demostrar una operación permitida y otra rechazada desde esa cuenta. Están disponibles la preparación de versiones con `.\deploy\web-casa.ps1 -Preparar`, la activación por el operador y `monitorear.sh`. Falta revisar el registro de monitoreo y completar la competencia con diez clientes independientes. La guía operativa está en `README_VM.md`.
 
 ## Reconexión implementada localmente (8 de diciembre de 2026)
 
@@ -37,7 +37,8 @@ Comparar también el historial restaurado con el original y reunir evidencias de
 - La lista de jugadores permanece visible para el docente durante la partida. Se mantienen la interfaz y el stack; `almacenamiento.js`, el esquema, las dependencias y los archivos de despliegue no cambian.
 - Las salas activas y los tokens siguen en memoria de Node. Recuperar tras reiniciar el proceso no forma parte del alcance. El navegador debe conservar los datos de la pestaña y la misma dirección de acceso.
 - `npm.cmd test` ejecutó **22 pruebas satisfactorias** en Windows / Node.js 24.11.0: desconexiones, recuperación con sockets nuevos, permisos, vencimiento, cierre, diez preguntas completas, errores de guardado, rutas HTTP y contrato SQL. Pasaron además las comprobaciones de sintaxis y `git diff --check`.
-- No se probó PostgreSQL real: las pruebas capturan los datos del guardado y verifican la consulta existente con un `Pool` de prueba. Tampoco se probó la interfaz en navegador real, porque no estaba disponible en la herramienta de esta sesión. La matriz del README distingue estas limitaciones y las verificaciones pendientes en Ubuntu.
+- Las pruebas iniciales capturan los datos del guardado y verifican la consulta existente con un `Pool` de prueba. En la revisión del 9 de diciembre de 2026 se repitieron las 22 pruebas y se verificó en Chrome la recarga del jugador tras responder, el bloqueo de su selección, la recuperación de la clasificación, la recarga del docente, el avance y el cierre. El despliegue y la comprobación de la reconexión en Ubuntu siguen pendientes.
+- En esa revisión se completaron diez preguntas con PostgreSQL 15 temporal en Windows, reconexiones de jugador y docente y puntajes finales de 10 y 5. Se recuperó el historial tras reiniciar Node y se comprobó un registro por pregunta y la exclusión de tokens en los datos guardados. Los archivos de despliegue y operador coinciden con los de main.
 
 ## Instrucciones para la asistencia en VS Code
 
