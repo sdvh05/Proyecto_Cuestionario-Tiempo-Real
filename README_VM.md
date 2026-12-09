@@ -1,6 +1,6 @@
 # Máquina virtual del cuestionario
 
-La aplicación ya se desplegó en Ubuntu y se comprobó el acceso desde la PC y el teléfono por WEB_CASA. Se ejecutó un respaldo y se recuperaron resultados en una base de pruebas en Ubuntu. Las pruebas de reinicio y concurrencia de la entrega siguen pendientes de evidencia en la VM.
+La aplicación ya se desplegó en Ubuntu y se comprobó el acceso desde la PC y el teléfono por WEB_CASA. Se ejecutó un respaldo y se recuperaron resultados en una base de pruebas en Ubuntu. El usuario confirmó el acceso al historial después de reiniciar Ubuntu. La prueba de concurrencia con diez participantes sigue pendiente de evidencia en la VM.
 
 | Parámetro | Configuración comprobada |
 |---|---|
@@ -32,9 +32,9 @@ Se probó adaptador puente, pero la VM no recibió IPv4 por DHCP. Con NAT obtuvo
 
 ## Pendientes de la entrega
 
-- Verificar el arranque del servicio y consultar los resultados guardados después de reiniciar la VM.
-- Definir una IP estable para la demo, revisar firewall y permisos, y comprobar SSH desde otra computadora autorizada. La regla SSH actual está limitada al anfitrión Windows.
-- Comparar los resultados restaurados con el historial original, verificar la persistencia tras reiniciar y completar la prueba con diez clientes independientes en la red de la universidad.
+- Conservar las evidencias de arranque y consulta del historial después del reinicio de la VM, comprobados por el usuario.
+- Definir una IP estable para la demo, completar las pruebas del perfil operador y comprobar SSH desde otra computadora autorizada. La regla SSH actual está limitada al anfitrión Windows.
+- Completar la prueba con diez clientes independientes en la red de la universidad.
 
 [ISO oficial de Ubuntu Server](https://releases.ubuntu.com/24.04/)
 
@@ -68,7 +68,7 @@ Si el docente se desconecta o recarga, la sala se libera y se cancela la pregunt
 
 ## Respaldo y restauración en Ubuntu
 
-El 8 de diciembre de 2026, el usuario ejecutó ambos scripts en Ubuntu. La base restaurada `cuestionario_prueba_20261208_145409_1468` contiene un cuestionario y once preguntas terminadas. Una consulta recuperó las tres clasificaciones más recientes de la sala `989620`, con puntajes acumulados de 8, 7 y 6. Queda pendiente comparar esos resultados con el historial de la base original.
+El 8 de diciembre de 2026, el usuario ejecutó ambos scripts en Ubuntu. La base restaurada `cuestionario_prueba_20261208_145409_1468` contiene un cuestionario y once preguntas terminadas. Una consulta recuperó las tres clasificaciones más recientes de la sala `989620`, con puntajes acumulados de 8, 7 y 6. Después de la prueba de fallo del proceso, se consultó el historial original mediante Socket.IO y se recuperaron las diez preguntas de esa sala. La última clasificación muestra a Eztib con 8 puntos, coincidiendo con la última clasificación consultada en la base restaurada.
 
 Los scripts se instalan en `/opt/cuestionario/actual` al ejecutar `.\deploy\web-casa.ps1`. Ejecútalos en la terminal SSH de Ubuntu.
 
@@ -86,9 +86,71 @@ ORDER BY finalizada DESC;
 
 Compara nombres y puntos con la partida anotada. Conserva la salida como evidencia. El respaldo incluye los datos de la base. Guarda también, de forma privada, `/etc/cuestionario.env`, la configuración de Nginx y la unidad de systemd para reconstruir el servidor completo.
 
+## Perfil operador
+
+La instalación de este perfil está preparada en el repositorio y requiere ejecutarse y verificarse en Ubuntu.
+
+1. Desde Windows, ejecuta `.\deploy\web-casa.ps1` para instalar las herramientas. Termina las partidas antes del despliegue.
+2. En Ubuntu, usando la cuenta administradora `sdvh31`, ejecuta:
+
+```bash
+sudo /opt/cuestionario/actual/configurar-operador.sh
+sudo passwd cuestionario_operador
+sudo -l -U cuestionario_operador
+```
+
+El script crea la cuenta `cuestionario_operador` y el grupo `cuestionario_operadores`. Valida la política con visudo y la instala con propietario root y permisos 440. La contraseña se establece en Ubuntu. La lista de permisos debe mostrar el inicio, parada y reinicio de `cuestionario.service`, la lectura de sus últimos cincuenta registros y la activación de una versión preparada.
+
+3. Entra como operador y prueba el reinicio con las partidas terminadas:
+
+```bash
+su - cuestionario_operador
+id
+sudo -l
+sudo /usr/bin/systemctl restart cuestionario.service
+systemctl is-active cuestionario.service
+sudo /usr/bin/journalctl --no-pager -u cuestionario.service -n 50
+sudo /usr/bin/id -u
+```
+
+El reinicio debe funcionar usando la contraseña del operador. El último comando debe ser rechazado porque la política concede únicamente las operaciones enumeradas. Registra ambos resultados y escribe `exit` para volver a la cuenta administradora.
+
+### Despliegue por el operador
+
+Desde PowerShell, la cuenta administradora puede preparar una versión con `.\deploy\web-casa.ps1 -Preparar`. Esto instala los archivos, aplica las actualizaciones del esquema y de Nginx y deja la nueva versión en `/opt/cuestionario/preparada`. La activación del código de Node queda a cargo del operador.
+
+Con las partidas terminadas, entra en Ubuntu con `su - cuestionario_operador` y ejecuta:
+
+```bash
+sudo /usr/local/sbin/cuestionario-activar
+systemctl status cuestionario.service --no-pager
+```
+
+La herramienta activa la versión preparada por el administrador, reinicia el servicio y comprueba la ruta docente. Si falla el arranque o la comprobación HTTP, vuelve a activar el código anterior. La política exige que el comando se ejecute sin argumentos. Las operaciones SQL y la configuración aplicadas al preparar la versión permanecen registradas en el despliegue.
+
+## Monitoreo de la competencia
+
+Después de desplegar las herramientas, ejecuta este comando en una terminal de Ubuntu:
+
+```bash
+/opt/cuestionario/actual/monitorear.sh 60 5
+```
+
+Toma sesenta muestras separadas por cinco segundos y muestra la ruta de un archivo de registro bajo `~/cuestionario-evidencias`. Puedes ejecutarlo desde la cuenta del operador. Durante la captura, crea una sala desde la PC, conecta diez participantes en dispositivos o sesiones independientes y completa el cuestionario. Aumenta las muestras si la partida dura más.
+
+Cada muestra registra la fecha, el PID, el estado del servicio, los reinicios, el consumo acumulado de CPU y la memoria del servicio, además de los datos de `ps`, `free`, `df` y las conexiones TCP de Nginx y Node. El valor `%CPU` de ps es el promedio durante la vida del proceso. `RSS` se expresa en KiB y representa la memoria residente. `MemoryCurrent` corresponde al grupo de procesos del servicio. Las conexiones TCP incluyen docente, jugadores y solicitudes HTTP. Conserva también una captura o video con los diez participantes en la sala.
+
+Compara una muestra antes de los ingresos con las obtenidas durante la competencia. Explica los cambios en memoria, CPU y conexiones. Registra la reacción a la desconexión de un jugador y conserva la clasificación final. La prueba real con diez participantes y la interpretación de su registro siguen pendientes.
+
 ## Pruebas de administración para la entrega
 
-El 8 de diciembre de 2026, la salida aportada por el usuario confirmó que el servicio ejecuta como `cuestionario_app`, cuya cuenta pertenece a su grupo homónimo. Se comprobó `/etc/cuestionario.env` con propietario root y permisos 600, y la unidad systemd con propietario root y permisos 644. Falta demostrar el rechazo de una operación administrativa desde una cuenta sin privilegios.
+El 8 de diciembre de 2026, la salida aportada por el usuario confirmó que el servicio ejecuta como `cuestionario_app`, cuya cuenta pertenece a su grupo homónimo. Se comprobó `/etc/cuestionario.env` con propietario root y permisos 600, y la unidad systemd con propietario root y permisos 644. La ejecución de `sudo -u cuestionario_app sudo -n /usr/bin/id -u` fue rechazada. La consulta administrativa `sudo -l -U cuestionario_app` confirmó que la cuenta carece de permisos para ejecutar sudo.
+
+Ese día se confirmó UFW activo, registro en nivel bajo, entrada denegada por defecto y salida permitida. Las reglas mostradas permiten únicamente `22/tcp` y `80/tcp`, tanto en IPv4 como en IPv6. Después de activarlo, la vista docente y el inicio de conexión de Socket.IO respondieron con HTTP 200 por `http://172.16.254.167:8080` desde la PC. El usuario informó que también funcionan el acceso del teléfono y una segunda sesión SSH con el firewall activo.
+
+También se confirmó la recuperación automática tras un fallo del proceso. Antes de enviar SIGKILL, el servicio tenía PID 1582 y `NRestarts=0`. Después mostró PID 2069, `NRestarts=1`, `ActiveState=active` y `SubState=running`. El registro aportado muestra el fallo a las 15:45:07 y el arranque del proceso nuevo a las 15:45:12. La vista docente y Socket.IO respondieron con HTTP 200 por WEB tras la recuperación. El historial de la sala `989620` conservó sus diez preguntas y la última clasificación de 8 puntos.
+
+Después, el usuario confirmó que ejecutó `sudo reboot` y pudo abrir la vista docente y consultar el historial de la sala `989620`. Esta prueba confirma el arranque automático de la aplicación y la disponibilidad de los resultados guardados después de reiniciar Ubuntu.
 
 Ejecuta estas comprobaciones en el laboratorio y registra el resultado real.
 
@@ -106,3 +168,5 @@ Ejecuta estas comprobaciones en el laboratorio y registra el resultado real.
 La prueba con diez participantes debe completar un cuestionario desde dispositivos o sesiones independientes. Documenta el uso de recursos, las conexiones y qué ocurre al desconectar un jugador. La preparación de estos scripts y comandos sigue requiriendo la ejecución y verificación en Ubuntu.
 
 Las opciones de restauración y administración se pueden consultar en la [documentación de PostgreSQL 16](https://www.postgresql.org/docs/16/app-pgrestore.html) y el [manual de systemctl 255](https://www.freedesktop.org/software/systemd/man/255/systemctl.html).
+
+La validación de la política del operador sigue las opciones de comprobación del [manual de visudo](https://www.sudo.ws/docs/man/visudo.man/).

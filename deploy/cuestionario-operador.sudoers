@@ -1,0 +1,1 @@
+%cuestionario_operadores ALL=(root) PASSWD: NOSETENV: /usr/bin/systemctl start cuestionario.service, /usr/bin/systemctl stop cuestionario.service, /usr/bin/systemctl restart cuestionario.service, /usr/bin/journalctl --no-pager -u cuestionario.service -n 50, /usr/local/sbin/cuestionario-activar ""
