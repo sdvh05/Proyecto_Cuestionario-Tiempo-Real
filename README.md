@@ -31,6 +31,7 @@ y el siguiente paso de desarrollo.
 
 - [Informe técnico editable en Word](output/documentos/Informe_tecnico_cuestionario.docx): portada, arquitectura, configuración de la VM, ocho temas de investigación, pruebas, resultados y capturas comentadas.
 - [Manual de administración en PDF](output/pdf/Manual_administracion_cuestionario.pdf): acceso SSH, servicios, despliegue, monitoreo, respaldos, restauración y diagnóstico.
+- [Guía de estudio para la defensa](GUIA_DEFENSA.md): explicación rápida del stack, administración del servidor, comandos, evidencias y preguntas de repaso.
 
 Los documentos reúnen las evidencias disponibles al 11 de diciembre de 2026. Distinguen la medición con tres jugadores de la proyección orientativa para diez y omiten la captura que mostraba una clave docente real. El informe en Word permite corregir el contenido antes de exportarlo a PDF.
 
