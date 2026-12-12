@@ -79,9 +79,31 @@
           <h2 id="titulo-podio" tabindex="-1">Podio final</h2>
           <ol id="puestos"></ol>
         </section>
-        <p id="tiempo"></p>
-        <p id="progreso"></p>
-        <h2 id="pregunta" tabindex="-1"></h2>
+        <div class="ronda-info">
+          <p id="tiempo"></p>
+          <p id="progreso"></p>
+        </div>
+        <div class="pregunta-presentada">
+          <div id="mascota" class="mascota" data-estado="neutral" data-hablando="false" role="img" aria-label="Mascota del cuestionario, atenta">
+            <div class="mascota-personaje" aria-hidden="true">
+              <span class="mascota-antena"></span>
+              <span class="mascota-brazo mascota-izquierdo"></span>
+              <span class="mascota-brazo mascota-derecho"></span>
+              <span class="mascota-pie mascota-izquierdo"></span>
+              <span class="mascota-pie mascota-derecho"></span>
+              <span class="mascota-cuerpo">
+                <span class="mascota-cara">
+                  <span class="mascota-ojo mascota-izquierdo"></span>
+                  <span class="mascota-ojo mascota-derecho"></span>
+                  <span class="mascota-boca"></span>
+                </span>
+                <span class="mascota-insignia"></span>
+              </span>
+            </div>
+            <span class="mascota-sombra" aria-hidden="true"></span>
+          </div>
+          <h2 id="pregunta" tabindex="-1"></h2>
+        </div>
         <div id="opciones"></div>
         <button id="cerrar" hidden>Cerrar pregunta</button>
         <button id="siguiente" hidden>Siguiente pregunta</button>

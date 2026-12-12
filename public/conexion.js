@@ -58,6 +58,7 @@ const espera = document.querySelector('#espera');
 const aviso = document.querySelector('#aviso');
 const panelRonda = document.querySelector('#ronda');
 const tarjeta = document.querySelector('main');
+const mascota = document.querySelector('#mascota');
 const iniciar = document.querySelector('#iniciar');
 const cerrar = document.querySelector('#cerrar');
 const siguiente = document.querySelector('#siguiente');
@@ -95,7 +96,15 @@ function actualizarControles() {
     document.querySelector('#preguntas-editor').children.length >= 100;
 }
 
+function actualizarMascota(estado = 'neutral', hablando = false) {
+  mascota.dataset.estado = estado;
+  mascota.dataset.hablando = String(hablando);
+  const expresiones = { neutral: 'atenta', feliz: 'feliz', triste: 'triste' };
+  mascota.setAttribute('aria-label', `Mascota del cuestionario, ${expresiones[estado]}`);
+}
+
 function limpiarRonda() {
+  actualizarMascota();
   preguntaActual = null;
   respuestaPendiente = false;
   tarjeta.classList.remove('respuesta-correcta', 'respuesta-incorrecta');
@@ -116,6 +125,7 @@ function limpiarRonda() {
 socket.on('pregunta', (datos) => {
   limpiarRonda();
   preguntaActual = datos;
+  actualizarMascota('neutral', rol === 'docente' && !datos.cerrada);
   panelRonda.hidden = false;
   portada.hidden = true;
   vestibulo.hidden = true;
@@ -131,6 +141,7 @@ socket.on('pregunta', (datos) => {
     const segundos = Math.max(0, Math.ceil((fin - performance.now()) / 1000));
     tiempo.textContent = `Tiempo restante: ${segundos} s`;
     if (segundos === 0) {
+      mascota.dataset.hablando = 'false';
       preguntaActual.cerrada = true;
       actualizarControles();
       clearInterval(reloj);
@@ -167,16 +178,19 @@ socket.on('respuesta-recibida', (datos) => {
 
 socket.on('resultado-personal', (datos) => {
   if (rol !== 'jugador') return;
+  actualizarMascota(datos.correcta ? 'feliz' : 'triste');
   tarjeta.classList.toggle('respuesta-correcta', datos.correcta);
   tarjeta.classList.toggle('respuesta-incorrecta', !datos.correcta);
   if (!datos.respondio) {
     aviso.textContent = 'La pregunta se cerró sin recibir tu respuesta.';
   } else {
-    aviso.textContent = datos.correcta ? '¡Respuesta correcta!' : 'Respuesta incorrecta.';
+    aviso.textContent = datos.correcta
+      ? `¡Respuesta correcta! +${datos.puntosPregunta} puntos` : 'Respuesta incorrecta. +0 puntos';
   }
 });
 
 socket.on('ronda-cerrada', (datos) => {
+  mascota.dataset.hablando = 'false';
   if (preguntaActual) preguntaActual.cerrada = true;
   clearInterval(reloj);
   cerrar.hidden = true;

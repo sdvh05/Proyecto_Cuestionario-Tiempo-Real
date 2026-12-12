@@ -34,7 +34,10 @@ function datosPregunta(ronda, jugador) {
 }
 
 function resultadoPersonal(ronda, jugador) {
-  return { respondio: jugador.opcion !== null, correcta: jugador.opcion === ronda.pregunta.correcta };
+  return {
+    respondio: jugador.opcion !== null, correcta: jugador.opcion === ronda.pregunta.correcta,
+    puntosPregunta: jugador.puntosPregunta
+  };
 }
 
 function cerrarSiRespondieron(codigo, sala) {
@@ -82,9 +85,9 @@ function cerrarRonda(codigo, ronda) {
   ronda.cerrada = true;
   ronda.finalizada ??= new Date();
   ronda.guardando = true;
-  const resultados = [...ronda.participantes.values()].map(({ nombre, opcion, puntos }) => ({
-    nombre, opcion,
-    puntos: puntos + (opcion === ronda.pregunta.correcta ? 1 : 0)
+  const resultados = [...ronda.participantes.values()].map(({ nombre, opcion, puntos, puntosPregunta }) => ({
+    nombre, opcion, puntosPregunta,
+    puntos: puntos + puntosPregunta
   })).sort((a, b) => b.puntos - a.puntos);
   ronda.guardado = (async () => {
     try {
@@ -93,7 +96,7 @@ function cerrarRonda(codigo, ronda) {
       });
       ronda.publicada = true;
       for (const jugador of ronda.participantes.values()) {
-        if (jugador.opcion === ronda.pregunta.correcta) jugador.puntos++;
+        jugador.puntos += jugador.puntosPregunta;
       }
       ronda.resultado = {
         correcta: ronda.pregunta.opciones[ronda.pregunta.correcta],
@@ -248,7 +251,7 @@ io.on('connection', (socket) => {
     socket.data.codigo = datos.codigo;
     socket.data.jugadorId = id;
     socket.join(datos.codigo);
-    sala.jugadores.set(id, { nombre, token, socketId: socket.id, conectado: true, opcion: null, puntos: 0 });
+    sala.jugadores.set(id, { nombre, token, socketId: socket.id, conectado: true, opcion: null, puntos: 0, puntosPregunta: 0 });
     socket.emit('sesion', { rol: 'jugador', codigo: datos.codigo, token });
     socket.emit('ingreso-confirmado', datos.codigo);
     listaJugadores(sala);
@@ -301,7 +304,10 @@ io.on('connection', (socket) => {
     if (sala.indice + 1 >= sala.cuestionario.preguntas.length) return;
     if (!sala.jugadores.size) return socket.emit('aviso', 'Espera a que entre un jugador.');
     const participantes = sala.jugadores;
-    for (const jugador of participantes.values()) jugador.opcion = null;
+    for (const jugador of participantes.values()) {
+      jugador.opcion = null;
+      jugador.puntosPregunta = 0;
+    }
     const preguntaActual = sala.cuestionario.preguntas[++sala.indice];
     const milisegundos = preguntaActual.segundos * 1000;
     const ronda = {
@@ -315,6 +321,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('responder', (datos) => {
+    const recibida = Date.now();
     const sala = salas.get(socket.data.codigo);
     const ronda = sala?.ronda;
     const jugador = ronda?.participantes.get(socket.data.jugadorId);
@@ -323,10 +330,15 @@ io.on('connection', (socket) => {
     if (datos?.rondaId !== ronda.id) {
       return socket.emit('aviso', 'Esa respuesta pertenece a otra pregunta.');
     }
-    if (ronda.cerrada || Date.now() >= ronda.limite) return socket.emit('aviso', 'La ronda terminó.');
+    if (ronda.cerrada || recibida >= ronda.limite) return socket.emit('aviso', 'La ronda terminó.');
     if (jugador.opcion !== null) return socket.emit('aviso', 'Tu respuesta ya fue registrada.');
     if (!Number.isInteger(opcion) || opcion < 0 || opcion >= ronda.pregunta.opciones.length) return;
     jugador.opcion = opcion;
+    const duracion = ronda.pregunta.segundos * 1000;
+    const proporcionRestante = Math.min(1, (ronda.limite - recibida) / duracion);
+    // El puntaje se fija al recibir la respuesta, sin revelar el acierto hasta el cierre.
+    jugador.puntosPregunta = opcion === ronda.pregunta.correcta
+      ? Math.round(750 + 250 * proporcionRestante) : 0;
     socket.emit('respuesta-recibida', { opcion });
     cerrarSiRespondieron(socket.data.codigo, sala);
   });

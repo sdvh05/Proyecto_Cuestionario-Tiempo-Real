@@ -1,0 +1,1474 @@
+sdvh31@kahootserver:~$ /opt/cuestionario/actual/monitorear.sh 60 5
+Registro de la prueba en /home/sdvh31/cuestionario-evidencias/monitoreo-20261212_023157-npwFXt.log
+
+Muestra 1 de 60
+2026-12-12T02:31:57+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26058752
+CPUUsageNSec=1283144000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74284   11       10:19 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       473Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49429
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      127.0.0.1:3001     127.0.0.1:56930
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 2 de 60
+2026-12-12T02:32:03+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26333184
+CPUUsageNSec=1329485000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74540   11       10:24 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49431
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49432
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 3 de 60
+2026-12-12T02:32:08+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26333184
+CPUUsageNSec=1330680000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74540   11       10:29 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49431
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49432
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 4 de 60
+2026-12-12T02:32:13+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26333184
+CPUUsageNSec=1332722000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74540   11       10:34 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49431
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49432
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 5 de 60
+2026-12-12T02:32:18+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26341376
+CPUUsageNSec=1337910000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74540   11       10:39 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49431
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49432
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 6 de 60
+2026-12-12T02:32:23+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26390528
+CPUUsageNSec=1356448000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       10:44 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.117:49431
+0      0      10.0.2.15:80   192.168.3.117:49427
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.117:49432
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+0      0      10.0.2.15:80   192.168.3.117:49430
+
+Muestra 7 de 60
+2026-12-12T02:32:28+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26390528
+CPUUsageNSec=1360217000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       10:49 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 8 de 60
+2026-12-12T02:32:33+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26390528
+CPUUsageNSec=1365470000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       10:55 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 9 de 60
+2026-12-12T02:32:38+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26390528
+CPUUsageNSec=1369747000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:00 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 10 de 60
+2026-12-12T02:32:43+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26415104
+CPUUsageNSec=1383532000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:05 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       472Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 11 de 60
+2026-12-12T02:32:49+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26431488
+CPUUsageNSec=1399653000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:10 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 12 de 60
+2026-12-12T02:32:54+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26443776
+CPUUsageNSec=1419200000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:15 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 13 de 60
+2026-12-12T02:32:59+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26550272
+CPUUsageNSec=1438798000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:20 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 14 de 60
+2026-12-12T02:33:04+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26550272
+CPUUsageNSec=1441697000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:25 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 15 de 60
+2026-12-12T02:33:09+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26550272
+CPUUsageNSec=1456206000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74668   11       11:30 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 16 de 60
+2026-12-12T02:33:14+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26566656
+CPUUsageNSec=1469122000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       11:35 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 17 de 60
+2026-12-12T02:33:19+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26599424
+CPUUsageNSec=1482826000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       11:40 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 18 de 60
+2026-12-12T02:33:24+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26599424
+CPUUsageNSec=1491044000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       11:46 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 19 de 60
+2026-12-12T02:33:29+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26599424
+CPUUsageNSec=1491827000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       11:51 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 20 de 60
+2026-12-12T02:33:35+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26603520
+CPUUsageNSec=1494649000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       11:56 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 21 de 60
+2026-12-12T02:33:40+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26603520
+CPUUsageNSec=1498487000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:01 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 22 de 60
+2026-12-12T02:33:45+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26603520
+CPUUsageNSec=1498487000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:06 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 23 de 60
+2026-12-12T02:33:50+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26611712
+CPUUsageNSec=1503242000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:11 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 24 de 60
+2026-12-12T02:33:55+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26632192
+CPUUsageNSec=1508338000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:16 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 25 de 60
+2026-12-12T02:34:00+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26632192
+CPUUsageNSec=1508956000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:21 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:57068
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+0      0      10.0.2.15:80   192.168.3.117:49434
+
+Muestra 26 de 60
+2026-12-12T02:34:05+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1517493000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:26 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 27 de 60
+2026-12-12T02:34:10+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1517843000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.2  1.8 74796   11       12:31 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 28 de 60
+2026-12-12T02:34:15+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1520571000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       12:37 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       383Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 29 de 60
+2026-12-12T02:34:20+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1520571000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       12:42 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 30 de 60
+2026-12-12T02:34:25+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1520571000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       12:47 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 31 de 60
+2026-12-12T02:34:31+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1521944000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       12:52 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 32 de 60
+2026-12-12T02:34:36+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1521944000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       12:57 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 33 de 60
+2026-12-12T02:34:41+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1524936000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:02 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 34 de 60
+2026-12-12T02:34:46+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1524936000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:07 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 35 de 60
+2026-12-12T02:34:51+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1524936000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:12 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 36 de 60
+2026-12-12T02:34:56+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1525742000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:17 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 37 de 60
+2026-12-12T02:35:01+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1525742000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:22 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 38 de 60
+2026-12-12T02:35:06+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1529085000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:28 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 39 de 60
+2026-12-12T02:35:11+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1529198000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:33 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 40 de 60
+2026-12-12T02:35:16+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1529198000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:38 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 41 de 60
+2026-12-12T02:35:22+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1530639000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:43 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 42 de 60
+2026-12-12T02:35:27+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26636288
+CPUUsageNSec=1532162000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:48 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 43 de 60
+2026-12-12T02:35:32+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26640384
+CPUUsageNSec=1535060000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:53 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 44 de 60
+2026-12-12T02:35:37+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26640384
+CPUUsageNSec=1535060000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       13:58 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 45 de 60
+2026-12-12T02:35:42+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26640384
+CPUUsageNSec=1535705000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:03 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 46 de 60
+2026-12-12T02:35:47+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1543284000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:08 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 47 de 60
+2026-12-12T02:35:52+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1545011000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:13 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 48 de 60
+2026-12-12T02:35:57+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1545963000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:19 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 49 de 60
+2026-12-12T02:36:02+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1545963000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:24 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 50 de 60
+2026-12-12T02:36:08+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1545963000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:29 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 51 de 60
+2026-12-12T02:36:13+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26648576
+CPUUsageNSec=1547848000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74796   11       14:34 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:51970
+0      0      10.0.2.15:80   192.168.3.126:64842
+
+Muestra 52 de 60
+2026-12-12T02:36:18+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1578844000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       14:39 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64877
+0      0      10.0.2.15:80   192.168.3.126:64875
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.126:64874
+0      0      127.0.0.1:3001     127.0.0.1:43984
+0      0      10.0.2.15:80   192.168.3.126:64876
+
+Muestra 53 de 60
+2026-12-12T02:36:23+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1580182000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       14:44 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64877
+0      0      10.0.2.15:80   192.168.3.126:64875
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.126:64874
+0      0      127.0.0.1:3001     127.0.0.1:43984
+0      0      10.0.2.15:80   192.168.3.126:64876
+
+Muestra 54 de 60
+2026-12-12T02:36:28+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1580182000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       14:49 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64877
+0      0      10.0.2.15:80   192.168.3.126:64875
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.126:64874
+0      0      127.0.0.1:3001     127.0.0.1:43984
+0      0      10.0.2.15:80   192.168.3.126:64876
+
+Muestra 55 de 60
+2026-12-12T02:36:33+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1580182000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       14:54 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64877
+0      0      10.0.2.15:80   192.168.3.126:64875
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.126:64874
+0      0      127.0.0.1:3001     127.0.0.1:43984
+0      0      10.0.2.15:80   192.168.3.126:64876
+
+Muestra 56 de 60
+2026-12-12T02:36:38+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1580944000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       15:00 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64877
+0      0      10.0.2.15:80   192.168.3.126:64875
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      10.0.2.15:80   192.168.3.126:64874
+0      0      127.0.0.1:3001     127.0.0.1:43984
+0      0      10.0.2.15:80   192.168.3.126:64876
+
+Muestra 57 de 60
+2026-12-12T02:36:43+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1582355000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       15:05 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:43984
+
+Muestra 58 de 60
+2026-12-12T02:36:48+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1583335000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       15:10 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:43984
+
+Muestra 59 de 60
+2026-12-12T02:36:54+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1583335000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       15:15 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:43984
+
+Muestra 60 de 60
+2026-12-12T02:36:59+00:00
+MainPID=1271
+NRestarts=0
+MemoryCurrent=26681344
+CPUUsageNSec=1583335000
+User=cuestionario_app
+ActiveState=active
+USER         PID %CPU %MEM   RSS NLWP     ELAPSED COMMAND
+cuestio+    1271  0.1  1.8 74924   11       15:20 MainThread
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       476Mi       3.2Gi        14Mi       384Mi       3.4Gi
+Swap:          3.8Gi          0B       3.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        30G  8.3G   20G  30% /
+Conexiones TCP establecidas en Nginx y Node
+0      0      127.0.0.1:3001     127.0.0.1:55644
+0      0      10.0.2.15:80   192.168.3.120:64091
+0      0      127.0.0.1:3001     127.0.0.1:39406
+0      0      10.0.2.15:80   192.168.3.126:64879
+0      0      10.0.2.15:80   192.168.3.120:53420
+0      0      127.0.0.1:3001     127.0.0.1:43984

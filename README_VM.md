@@ -57,8 +57,14 @@ El mismo script sirve para las redes de casa y universidad. Nginx reconoce el ac
 1. En la vista docente, introduce la clave y pulsa **Cargar mis cuestionarios**.
 2. Abre **Crear cuestionario**, completa el título y al menos diez preguntas. Cada pregunta tiene cuatro opciones, una respuesta correcta y un tiempo de 5 a 300 segundos. Pulsa **Guardar cuestionario**.
 3. Selecciona el cuestionario guardado y pulsa **Crear sala**. Cuando entren los jugadores, pulsa **Iniciar cuestionario**.
-4. Tras cada pregunta se conserva la vista de las cuatro opciones y se destaca la correcta. La selección equivocada del jugador se marca en rojo suave. Se muestra la clasificación acumulada. Cada acierto suma un punto. El docente puede cerrar una pregunta antes de tiempo y pulsar **Siguiente pregunta** cuando aparezca la clasificación.
+4. Tras cada pregunta se conserva la vista de las cuatro opciones y se destaca la correcta. La selección equivocada del jugador se marca en rojo suave. Se muestra la clasificación acumulada. Cada acierto suma entre 750 y 1000 puntos según la rapidez. El docente puede cerrar una pregunta antes de tiempo y pulsar **Siguiente pregunta** cuando aparezca la clasificación.
 5. La última pregunta muestra un podio de hasta tres participantes y la clasificación completa. Los empates comparten puesto. El docente puede usar **Cerrar sala** al terminar. Los cuestionarios guardados y los resultados de cada pregunta quedan en PostgreSQL. Puedes recuperar los resultados por código en **Consultar resultados anteriores**. Las rondas anteriores de una sola pregunta siguen disponibles allí.
+
+### Actualizar la mascota y el puntaje por rapidez
+
+La versión local del 11 de diciembre de 2026 incluye una mascota, el botón de inicio debajo del código y aciertos de 750 a 1000 puntos según el tiempo restante al recibir la respuesta. El servidor calcula y fija los puntos; error o ausencia suman cero. La clasificación y el podio muestran los acumulados. El historial anterior conserva sus valores originales. No requiere cambios de configuración ni migraciones SQL.
+
+Para futuras actualizaciones, termina las partidas abiertas y ejecuta `.\deploy\web-casa.ps1` desde PowerShell en la raíz del proyecto. Después recarga las páginas y crea una sala nueva. Con tres jugadores, responde correctamente desde uno al principio y desde otro unos segundos después; el primero debe ganar más puntos. Responde incorrectamente desde el tercero: debe sumar cero. Al revelar, comprueba el mensaje `+N puntos`, la mascota y los colores; avanza manualmente y verifica su estado neutral. Completa el cuestionario para revisar los totales y el podio. Consulta luego el historial por código para comparar los puntajes guardados. Las 25 pruebas locales ya pasaron. La VM sirve la interfaz actualizada y una prueba posterior con tres clientes verificó puntos e historial real; los estados visuales se comprobaron localmente en Chrome.
 
 ### Cerrar una sala
 
@@ -70,7 +76,13 @@ El avance entre preguntas continúa siendo manual. El cierre anticipado consider
 
 ### Pendientes de reconexión en Ubuntu
 
-Las 22 pruebas automatizadas iniciales usaron sockets reales y almacenamiento de prueba. En la revisión del 9 de diciembre de 2026 se repitieron sobre la integración con main y pasaron. Se verificaron en Chrome las recargas de jugador y docente, la selección bloqueada, la clasificación, el avance y el cierre. Se completaron diez preguntas contra PostgreSQL 15 temporal en Windows con reconexiones, puntajes de 10 y 5 e historial recuperado después de reiniciar Node. Falta comprobar la reconexión en la VM con Nginx, PostgreSQL 16 y dispositivos reales. Consulta la matriz y los pasos manuales en [README.md](README.md).
+Las 22 pruebas automatizadas iniciales usaron sockets reales y almacenamiento de prueba. En la revisión del 9 de diciembre de 2026 se repitieron sobre la integración con main y pasaron. Se verificaron en Chrome las recargas de jugador y docente, la selección bloqueada, la clasificación, el avance y el cierre. Se completaron diez preguntas contra PostgreSQL 15 temporal en Windows con reconexiones, puntajes de 10 y 5 e historial recuperado después de reiniciar Node.
+
+El 11 de diciembre de 2026 se reactivó la regla WEB_CASA y se comprobó el acceso por `http://192.168.3.120:8082`. Una prueba automática con dos sesiones WebSocket completó diez preguntas en la VM a través de Nginx. La sala técnica `371483` conserva diez registros en PostgreSQL y la clasificación final de Prueba tecnica A y Prueba tecnica B con 2 puntos cada uno. Se verificaron la recuperación de selección y control docente, el rechazo de una segunda respuesta, el regreso de un jugador desconectado, el cierre anticipado, la clasificación, el cierre de sala y la invalidación de su sesión.
+
+Posteriormente, el 11 de diciembre por la noche en Honduras, se completó otra partida técnica de diez preguntas con tres clientes Socket.IO contra WEB_CASA, Nginx y PostgreSQL. La sala `134893` verificó salidas antes y después de responder, corte de transporte, recuperación de selección y puntos, rechazo del segundo intento, reloj original, cierre anticipado y recuperación docente. Los diez registros conservan la clasificación final de Tecnica A (8989), Tecnica B (7985) y Tecnica C (6985). La sala `772933` verificó el vencimiento real del docente a los 120000 ms, el cierre, la invalidación de sesiones y el historial conservado. Ambas salas quedaron cerradas. El cuestionario técnico y sus registros permanecen en la base como evidencia. El registro sin credenciales está en [la prueba de desconexión](evidencias/desconexion-vm-20261211.json).
+
+La prueba automatizada cerró conexiones Socket.IO, incluyendo su transporte WebSocket. El corte físico del Wi-Fi del teléfono queda fuera de su alcance. La competencia con diez clientes independientes sigue pendiente. Consulta la matriz y los pasos manuales en [README.md](README.md).
 
 Después de revisar y desplegar los cambios con el procedimiento existente:
 
@@ -105,7 +117,7 @@ Compara nombres y puntos con la partida anotada. Conserva la salida como evidenc
 
 ## Perfil operador
 
-El usuario confirmó en Ubuntu la creación de `cuestionario_operador`, su pertenencia a `cuestionario_operadores`, la configuración de su contraseña y la lista de comandos sudo prevista. Falta verificar una operación permitida y otra rechazada desde la sesión del operador. El procedimiento de instalación y comprobación es el siguiente.
+El usuario confirmó en Ubuntu la creación de `cuestionario_operador`, su pertenencia a `cuestionario_operadores`, la configuración de su contraseña y la lista de comandos sudo prevista. También confirmó que los permisos funcionan; se registra como verificación manual del usuario. El procedimiento de instalación y comprobación es el siguiente.
 
 1. Desde Windows, ejecuta `.\deploy\web-casa.ps1` para instalar las herramientas. Termina las partidas antes del despliegue.
 2. En Ubuntu, usando la cuenta administradora `sdvh31`, ejecuta:
@@ -158,6 +170,10 @@ Toma sesenta muestras separadas por cinco segundos y muestra la ruta de un archi
 Cada muestra registra la fecha, el PID, el estado del servicio, los reinicios, el consumo acumulado de CPU y la memoria del servicio, además de los datos de `ps`, `free`, `df` y las conexiones TCP de Nginx y Node. El valor `%CPU` de ps es el promedio durante la vida del proceso. `RSS` se expresa en KiB y representa la memoria residente. `MemoryCurrent` corresponde al grupo de procesos del servicio. Las conexiones TCP incluyen docente, jugadores y solicitudes HTTP. Conserva también una captura o video con los diez participantes en la sala.
 
 Compara una muestra antes de los ingresos con las obtenidas durante la competencia. Explica los cambios en memoria, CPU y conexiones. Registra la reacción a la desconexión de un jugador y conserva la clasificación final. La prueba real con diez participantes y la interpretación de su registro siguen pendientes.
+
+El usuario aportó el registro completo de una partida rápida con tres jugadores. Sus 60 muestras cubren 302 segundos: del 11 de diciembre de 2026 a las 20:31:57 a las 20:36:59 en Honduras (el registro original usa UTC del 12 de diciembre). En todas las muestras, `ActiveState=active`, `MainPID=1271` y `NRestarts=0`. La memoria residente RSS del proceso pasó de 72.54 a 73.17 MiB; `MemoryCurrent` del servicio varió entre 24.85 y 25.45 MiB. Son métricas con contabilidad distinta. La diferencia de `CPUUsageNSec` fue de 300191000 ns: aproximadamente 0.30 segundos de CPU en 302 segundos, un 0.099 % de un núcleo en promedio durante la captura. `ps` mostró entre 0.1 y 0.2 % de CPU, promediado durante la vida del proceso. La VM mantuvo 3.4 GiB de memoria disponible, cero uso de swap y unos 20 GB libres en disco. No se observan reinicios ni saturación de recursos en esta captura.
+
+El original se conserva en [el registro de tres jugadores](evidencias/monitoreo-tres-jugadores-20261211.log). Las conexiones TCP variaron entre 3 y 8 en el puerto 80 y entre 3 y 4 en el 3001; esas conexiones no equivalen al número de participantes. Esta evidencia corresponde a tres jugadores, según lo informado por el usuario. El PDF exige diez dispositivos o sesiones cliente independientes y excluye diez pestañas de un mismo navegador. Se pueden preparar perfiles o instancias de navegador aisladas, documentando en qué equipos se ejecutan; la prueba con diez sigue pendiente.
 
 ## Pruebas de administración para la entrega
 

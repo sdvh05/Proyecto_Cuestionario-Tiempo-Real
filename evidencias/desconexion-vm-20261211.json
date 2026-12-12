@@ -1,0 +1,110 @@
+{
+  "inicioUTC": "2026-12-12T03:25:37.032Z",
+  "zonaHoraria": "America/Tegucigalpa",
+  "servidor": "http://192.168.3.120:8082",
+  "entorno": "Ubuntu Server por WEB_CASA y Nginx; tres clientes Socket.IO independientes de prueba",
+  "alcance": "Desconexiones de sockets y recuperacion de sesiones; no desconexion fisica del Wi-Fi ni prueba con diez participantes",
+  "resultados": [
+    {
+      "prueba": "Sale antes de responder, cierre anticipado y regreso sin perder identidad",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:37.882Z",
+      "codigo": "134893",
+      "numero": 1
+    },
+    {
+      "prueba": "Corte de transporte tras responder, respuesta y puntos conservados",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:37.933Z",
+      "codigo": "134893",
+      "numero": 2
+    },
+    {
+      "prueba": "Regreso durante la pregunta, tiempo original y segunda respuesta rechazada",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:38.185Z",
+      "codigo": "134893",
+      "numero": 3
+    },
+    {
+      "prueba": "Todos salen: se respeta el temporizador original",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.248Z",
+      "codigo": "134893",
+      "numero": 4
+    },
+    {
+      "prueba": "Docente sale y vuelve dentro de tolerancia, recupera la clasificacion",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.622Z",
+      "codigo": "134893",
+      "numero": 5
+    },
+    {
+      "prueba": "Avance y guardado de pregunta 6",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.671Z",
+      "codigo": "134893",
+      "numero": 6
+    },
+    {
+      "prueba": "Avance y guardado de pregunta 7",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.731Z",
+      "codigo": "134893",
+      "numero": 7
+    },
+    {
+      "prueba": "Avance y guardado de pregunta 8",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.788Z",
+      "codigo": "134893",
+      "numero": 8
+    },
+    {
+      "prueba": "Avance y guardado de pregunta 9",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.814Z",
+      "codigo": "134893",
+      "numero": 9
+    },
+    {
+      "prueba": "Avance y guardado de pregunta 10",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.844Z",
+      "codigo": "134893",
+      "numero": 10
+    },
+    {
+      "prueba": "Diez preguntas guardadas, clasificacion final, cierre e invalidacion de la sesion",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:25:43.850Z",
+      "codigo": "134893"
+    },
+    {
+      "prueba": "Vencimiento docente real: cierre tras 120 segundos, sesiones invalidas y resultado conservado",
+      "resultado": "OK",
+      "fechaUTC": "2026-12-12T03:27:43.988Z",
+      "codigo": "772933",
+      "transcurridoMs": 120000
+    }
+  ],
+  "codigoPartida": "134893",
+  "clasificacion": [
+    {
+      "nombre": "Tecnica A",
+      "puntos": 8989
+    },
+    {
+      "nombre": "Tecnica B",
+      "puntos": 7985
+    },
+    {
+      "nombre": "Tecnica C",
+      "puntos": 6985
+    }
+  ],
+  "codigoTolerancia": "772933",
+  "finUTC": "2026-12-12T03:27:43.988Z",
+  "resultado": "OK"
+}

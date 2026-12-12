@@ -67,7 +67,7 @@ before(async () => {
   const cuestionario = await solicitar(docente, 'guardar-cuestionario', {
     titulo: 'Prueba de diez preguntas',
     preguntas: Array.from({ length: 10 }, (_, i) => ({
-      enunciado: `Pregunta ${i + 1}`, opciones: ['Correcta', 'B', 'C', 'D'], correcta: 0, segundos: 5
+      enunciado: `Pregunta ${i + 1}`, opciones: ['Correcta', 'B', 'C', 'D'], correcta: 0, segundos: i === 1 ? 10 : 5
     }))
   }, 'cuestionario-guardado');
   cuestionarioId = cuestionario.id;
@@ -128,6 +128,11 @@ async function recuperar(sesion, respuesta = 'pregunta') {
   return { socket, estado };
 }
 
+function comprobarPuntos(puntos, aciertos = 1) {
+  assert.ok(Number.isInteger(puntos) && puntos >= 750 * aciertos && puntos <= 1000 * aciertos,
+    `Se esperaban entre ${750 * aciertos} y ${1000 * aciertos} puntos, se recibieron ${puntos}`);
+}
+
 test('1. Desconectar antes de responder permite cerrar al responder los conectados', async t => {
   const sala = await partida(t);
   const pregunta = await iniciar(sala);
@@ -135,17 +140,20 @@ test('1. Desconectar antes de responder permite cerrar al responder los conectad
   assert.equal(lista.length, 2);
   const cierre = evento(sala.docente, 'ronda-cerrada');
   await responder(sala.jugadores[0].socket, pregunta);
-  assert.deepEqual((await cierre).resultados, [{ nombre: 'Jugador 1', puntos: 1 }, { nombre: 'Jugador 2', puntos: 0 }]);
+  const resultado = await cierre;
+  comprobarPuntos(resultado.resultados[0].puntos);
+  assert.equal(resultado.resultados[0].nombre, 'Jugador 1');
+  assert.deepEqual(resultado.resultados[1], { nombre: 'Jugador 2', puntos: 0 });
 });
 
-test('2. Desconectar después de responder conserva la respuesta y el punto', async t => {
+test('2. Desconectar después de responder conserva la respuesta y el puntaje', async t => {
   const sala = await partida(t);
   const pregunta = await iniciar(sala);
   await responder(sala.jugadores[0].socket, pregunta);
   await desconectar(sala, 0);
   const cierre = evento(sala.docente, 'ronda-cerrada');
   await responder(sala.jugadores[1].socket, pregunta);
-  assert.ok((await cierre).resultados.every(jugador => jugador.puntos === 1));
+  for (const jugador of (await cierre).resultados) comprobarPuntos(jugador.puntos);
   const guardado = guardados.get(pregunta.rondaId);
   assert.ok(guardado.resultados.every(jugador => jugador.opcion === 0));
 });
@@ -181,8 +189,10 @@ test('4. Reconectar tras el cierre recupera clasificación, selección y puntos'
   const identidad = evento(socket, 'sesion-recuperada');
   assert.deepEqual(await solicitar(socket, 'recuperar-sesion', sala.jugadores[0].sesion, 'ronda-cerrada'), resultado);
   assert.equal((await seleccion).opcion, 0);
-  assert.equal((await identidad).puntos, 1);
-  assert.deepEqual(await personal, { respondio: true, correcta: true });
+  const puntos = resultado.resultados[0].puntos;
+  comprobarPuntos(puntos);
+  assert.equal((await identidad).puntos, puntos);
+  assert.deepEqual(await personal, { respondio: true, correcta: true, puntosPregunta: puntos });
 });
 
 test('5. Reconectar no permite responder dos veces ni cambiar la opción registrada', async t => {
@@ -195,7 +205,7 @@ test('5. Reconectar no permite responder dos veces ni cambiar la opción registr
   assert.match(await solicitar(socket, 'responder', { rondaId: pregunta.rondaId, opcion: 1 }, 'aviso'), /ya fue registrada/);
   const cierre = evento(sala.docente, 'ronda-cerrada');
   await responder(sala.jugadores[1].socket, pregunta, 1);
-  assert.equal((await cierre).resultados[0].puntos, 1);
+  comprobarPuntos((await cierre).resultados[0].puntos);
 });
 
 test('6. Si todos se desconectan, el temporizador original cierra la pregunta', async t => {
@@ -244,7 +254,7 @@ test('9. Vencer la tolerancia guarda la pregunta, cierra la sala e invalida ambo
   const cierre = evento(sala.jugadores[0].socket, 'sala-cerrada');
   sala.docente.disconnect();
   assert.match(await cierre, /no regresó/);
-  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, 1);
+  comprobarPuntos(guardados.get(pregunta.rondaId).resultados[0].puntos);
   await recuperar(sala.sesionDocente, 'sesion-invalida');
   await recuperar(sala.jugadores[0].sesion, 'sesion-invalida');
   assert.match(await solicitar(sala.jugadores[1].socket, 'unirse', { codigo: sala.codigo, nombre: 'Nuevo' }, 'aviso'), /No hay una sala/);
@@ -255,7 +265,7 @@ test('10. Cierre voluntario guarda una vez y permite crear otra sala', async t =
   const pregunta = await iniciar(sala);
   await responder(sala.jugadores[0].socket, pregunta);
   await solicitar(sala.docente, 'cerrar-sala', undefined, 'sala-cerrada');
-  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, 1);
+  comprobarPuntos(guardados.get(pregunta.rondaId).resultados[0].puntos);
   await recuperar(sala.sesionDocente, 'sesion-invalida');
   await solicitar(sala.docente, 'crear-sala', { clave: process.env.CLAVE_DOCENTE, cuestionarioId }, 'sala-creada');
   await solicitar(sala.docente, 'cerrar-sala', undefined, 'sala-cerrada');
@@ -264,6 +274,7 @@ test('10. Cierre voluntario guarda una vez y permite crear otra sala', async t =
 test('11–12. Diez preguntas con reconexiones acumulan puntos y entregan diez guardados', async t => {
   const sala = await partida(t);
   let resultado;
+  const acumulados = [0, 0];
   for (let numero = 1; numero <= 10; numero++) {
     const pregunta = await iniciar(sala);
     assert.equal(pregunta.numero, numero);
@@ -272,13 +283,19 @@ test('11–12. Diez preguntas con reconexiones acumulan puntos y entregan diez g
       sala.jugadores[0].socket = (await recuperar(sala.jugadores[0].sesion)).socket;
     }
     const cierre = evento(sala.docente, 'ronda-cerrada');
+    const personales = sala.jugadores.map(jugador => evento(jugador.socket, 'resultado-personal'));
     await responder(sala.jugadores[0].socket, pregunta);
     await responder(sala.jugadores[1].socket, pregunta, numero % 2);
     resultado = await cierre;
-    assert.equal(resultado.resultados[0].puntos, numero);
+    for (const [indice, personal] of (await Promise.all(personales)).entries()) {
+      comprobarPuntos(personal.puntosPregunta, indice === 0 || numero % 2 === 0 ? 1 : 0);
+      acumulados[indice] += personal.puntosPregunta;
+      assert.equal(resultado.resultados.find(j => j.nombre === `Jugador ${indice + 1}`).puntos, acumulados[indice]);
+    }
   }
   assert.equal(resultado.terminada, true);
-  assert.deepEqual(resultado.resultados.map(j => j.puntos), [10, 5]);
+  comprobarPuntos(acumulados[0], 10);
+  comprobarPuntos(acumulados[1], 5);
   const registros = [...guardados.values()].filter(registro => registro.codigo === sala.codigo);
   assert.equal(registros.length, 10);
   assert.equal(new Set(registros.map(r => r.resumen.partidaId)).size, 1);
@@ -314,7 +331,7 @@ test('La última desconexión pendiente provoca cierre cuando los conectados ya 
   const cierre = evento(sala.docente, 'ronda-cerrada');
   sala.jugadores[1].socket.disconnect();
   sala.jugadores[2].socket.disconnect();
-  assert.equal((await cierre).resultados[0].puntos, 1);
+  comprobarPuntos((await cierre).resultados[0].puntos);
 });
 
 test('Reemplazar un socket de estudiante evita dos conexiones actuando como el mismo jugador', async t => {
@@ -348,9 +365,10 @@ test('Un fallo de guardado conserva la sala para reintentar sin duplicar puntos'
   const { socket, estado } = await recuperar(sala.sesionDocente);
   assert.equal(estado.cerrada, true);
   assert.equal(guardados.has(pregunta.rondaId), false);
-  assert.equal((await solicitar(socket, 'cerrar-ronda', undefined, 'ronda-cerrada')).resultados[0].puntos, 1);
+  const puntos = (await solicitar(socket, 'cerrar-ronda', undefined, 'ronda-cerrada')).resultados[0].puntos;
+  comprobarPuntos(puntos);
   await solicitar(socket, 'cerrar-sala', undefined, 'sala-cerrada');
-  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, 1);
+  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, puntos);
 });
 
 test('Recuperación durante un guardado pendiente recibe después la clasificación', async t => {
@@ -365,7 +383,7 @@ test('Recuperación durante un guardado pendiente recibe después la clasificaci
   assert.equal(estado.cerrada, true);
   const cierre = evento(socket, 'ronda-cerrada');
   terminarGuardado();
-  assert.equal((await cierre).resultados[0].puntos, 1);
+  comprobarPuntos((await cierre).resultados[0].puntos);
 });
 
 test('Si vence la tolerancia con fallo de guardado, libera la sala y conserva rondas ya guardadas', async t => {
@@ -400,7 +418,7 @@ test('Recargar durante Cerrar sala permite reintentar si falla el guardado pendi
   await evento(recuperada.socket, 'aviso', mensaje => mensaje.includes('Cerrar sala'));
   assert.equal(guardados.has(pregunta.rondaId), false);
   await solicitar(recuperada.socket, 'cerrar-sala', undefined, 'sala-cerrada');
-  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, 1);
+  comprobarPuntos(guardados.get(pregunta.rondaId).resultados[0].puntos);
 });
 
 test('Un estudiante conserva puntos y puede volver a una pregunta posterior', async t => {
@@ -420,7 +438,88 @@ test('Un estudiante conserva puntos y puede volver a una pregunta posterior', as
   assert.equal(estado.opcion, null);
   await responder(socket, tercera);
   const resultado = await solicitar(sala.docente, 'cerrar-ronda', undefined, 'ronda-cerrada');
-  assert.equal(resultado.resultados.find(j => j.nombre === 'Jugador 1').puntos, 2);
+  const puntosPrimera = guardados.get(primera.rondaId).resultados.find(j => j.nombre === 'Jugador 1').puntosPregunta;
+  const puntosTercera = guardados.get(tercera.rondaId).resultados.find(j => j.nombre === 'Jugador 1').puntosPregunta;
+  comprobarPuntos(puntosPrimera);
+  comprobarPuntos(puntosTercera);
+  assert.equal(resultado.resultados.find(j => j.nombre === 'Jugador 1').puntos, puntosPrimera + puntosTercera);
+});
+
+test('La rapidez otorga de 1000 a 750 puntos y el cliente no decide el puntaje', async t => {
+  const sala = await partida(t, 5);
+  let ahora = Date.now();
+  t.mock.method(Date, 'now', () => ahora);
+  const inicio = ahora;
+  const pregunta = await iniciar(sala);
+  const cierre = evento(sala.docente, 'ronda-cerrada');
+  const personales = sala.jugadores.map(jugador => evento(jugador.socket, 'resultado-personal'));
+  for (const [indice, transcurrido] of [0, 1250, 2500, 3750, 4999].entries()) {
+    ahora = inicio + transcurrido;
+    const recibida = await solicitar(sala.jugadores[indice].socket, 'responder', {
+      rondaId: pregunta.rondaId, opcion: 0, puntos: 999999, puntosPregunta: 999999, restantesMs: 5000
+    }, 'respuesta-recibida');
+    // La confirmación de recepción no permite deducir si la respuesta fue correcta.
+    assert.deepEqual(recibida, { opcion: 0 });
+  }
+  const esperados = [1000, 938, 875, 813, 750];
+  assert.deepEqual((await cierre).resultados.map(j => j.puntos), esperados);
+  assert.deepEqual((await Promise.all(personales)).map(j => j.puntosPregunta), esperados);
+  assert.deepEqual(guardados.get(pregunta.rondaId).resultados.map(j => j.puntosPregunta), esperados);
+
+  // La siguiente pregunta dura diez segundos: a mitad del plazo corresponden 875.
+  const segunda = await iniciar(sala);
+  assert.equal(segunda.segundos, 10);
+  ahora += 5000;
+  await responder(sala.jugadores[0].socket, segunda);
+  await responder(sala.jugadores[1].socket, segunda, 1);
+  const personalesSegunda = sala.jugadores.map(j => evento(j.socket, 'resultado-personal'));
+  const resultado = await solicitar(sala.docente, 'cerrar-ronda', undefined, 'ronda-cerrada');
+  assert.deepEqual((await Promise.all(personalesSegunda)).map(j => j.puntosPregunta), [875, 0, 0, 0, 0]);
+  assert.equal(resultado.resultados.find(j => j.nombre === 'Jugador 1').puntos, 1875);
+  assert.equal(resultado.resultados.find(j => j.nombre === 'Jugador 2').puntos, 938);
+});
+
+test('Reconectar y reintentar un guardado conserva exactamente los puntos ganados al responder', async t => {
+  const sala = await partida(t);
+  let ahora = Date.now();
+  t.mock.method(Date, 'now', () => ahora);
+  const pregunta = await iniciar(sala);
+  ahora += 1000;
+  await responder(sala.jugadores[0].socket, pregunta);
+  ahora += 2000;
+  await desconectar(sala, 0);
+  const { socket, estado } = await recuperar(sala.jugadores[0].sesion);
+  assert.equal(estado.puntosPregunta, undefined);
+  assert.equal(estado.correcta, undefined);
+  assert.match(await solicitar(socket, 'responder', { rondaId: pregunta.rondaId, opcion: 0 }, 'aviso'), /ya fue registrada/);
+  fallos = 1;
+  await solicitar(sala.docente, 'cerrar-ronda', undefined, 'aviso');
+  ahora += 1000;
+  const personal = evento(socket, 'resultado-personal');
+  const resultado = await solicitar(sala.docente, 'cerrar-ronda', undefined, 'ronda-cerrada');
+  assert.equal(resultado.resultados[0].puntos, 950);
+  assert.equal((await personal).puntosPregunta, 950);
+  await solicitar(sala.docente, 'cerrar-sala', undefined, 'sala-cerrada');
+  assert.equal(guardados.get(pregunta.rondaId).resultados[0].puntos, 950);
+});
+
+test('Las respuestas al vencer el plazo o después se rechazan y valen cero', async t => {
+  const sala = await partida(t);
+  let ahora = Date.now();
+  t.mock.method(Date, 'now', () => ahora);
+  const pregunta = await iniciar(sala);
+  ahora += 5000;
+  assert.match(await solicitar(sala.jugadores[0].socket, 'responder', {
+    rondaId: pregunta.rondaId, opcion: 0
+  }, 'aviso'), /terminó/);
+  ahora += 1000;
+  assert.match(await solicitar(sala.jugadores[1].socket, 'responder', {
+    rondaId: pregunta.rondaId, opcion: 0
+  }, 'aviso'), /terminó/);
+  const personal = evento(sala.jugadores[0].socket, 'resultado-personal');
+  const resultado = await solicitar(sala.docente, 'cerrar-ronda', undefined, 'ronda-cerrada');
+  assert.deepEqual(resultado.resultados.map(j => j.puntos), [0, 0]);
+  assert.deepEqual(await personal, { respondio: false, correcta: false, puntosPregunta: 0 });
 });
 
 test('Las rutas HTTP sirven la interfaz y los scripts actualizados', async () => {
